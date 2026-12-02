@@ -5,7 +5,7 @@
 ## Now
 
 <!-- AI-SNAPSHOT:START -->
-> Building and shipping practical systems across the-samaritan, kiln, OCD, finaki.
+> Building and shipping practical systems across kiln, OCD, Hoo-browser, nums.
 <!-- AI-SNAPSHOT:END -->
 
 ## Skills

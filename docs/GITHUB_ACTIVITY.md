@@ -15,16 +15,19 @@
 <!-- GITHUB-SIGNAL:START -->
 <table width="100%">
 <tr>
-<td align="center" width="33%"><strong>Public repositories</strong><br/>180</td>
+<td align="center" width="33%"><strong>Public repositories</strong><br/>181</td>
 <td align="center" width="33%"><strong>Followers</strong><br/>47</td>
 <td align="center" width="33%"><strong>Total stars</strong><br/>19</td>
 </tr>
 </table>
 
 <strong>Recent public commits:</strong><br/>
-No recent public commits found.
+kiln: 0.4.0<br/>
+kiln: roadmap: the Fourth Firing shipped, and the candidates named<br/>
+kiln: docs: consistency pass - the front matter says 30, the table gains its rows<br/>
+kiln: assets: the banner - mark, wordmark, and the seven fires
 
-<sub>Auto-refreshed by GitHub Actions · Wed, 02 Dec 2026 00:55:49 GMT</sub>
+<sub>Auto-refreshed by GitHub Actions · Wed, 02 Dec 2026 19:22:55 GMT</sub>
 <!-- GITHUB-SIGNAL:END -->
 
 ---

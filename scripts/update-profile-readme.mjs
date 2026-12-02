@@ -97,6 +97,46 @@ async function getLanguageTotals(ownRepos) {
   return languageTotals;
 }
 
+// PushEvent payloads from /events/public can arrive with an empty commits array
+// (GitHub strips payload details for some push types). Fall back to the commits
+// API for recently pushed own repos so the activity block never goes blank.
+async function getRecentCommitsFallback() {
+  try {
+    const pushed = await githubFetch(`/users/${username}/repos?sort=pushed&per_page=5&type=owner`);
+    const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+    const perRepo = await Promise.all(
+      pushed
+        .filter((repo) => !repo.fork && repo.owner?.login?.toLowerCase() === username.toLowerCase())
+        .slice(0, 5)
+        .map(async (repo) => {
+          try {
+            const commits = await githubFetch(`/repos/${username}/${repo.name}/commits?author=${username}&since=${since}&per_page=5`);
+            return (Array.isArray(commits) ? commits : [])
+              .map((commit) => ({
+                repo: repo.name,
+                message: (commit.commit?.message || "").split("\n")[0],
+                date: commit.commit?.author?.date || ""
+              }))
+              .filter((commit) =>
+                commit.message &&
+                !commit.message.startsWith("Merge") &&
+                !commit.message.includes("[skip ci]") &&
+                !commit.message.includes("generated")
+              );
+          } catch {
+            return [];
+          }
+        })
+    );
+    return perRepo
+      .flat()
+      .sort((a, b) => new Date(b.date) - new Date(a.date))
+      .slice(0, 8);
+  } catch {
+    return [];
+  }
+}
+
 async function getPublicSignal() {
   try {
     const [user, ownRepos, events] = await Promise.all([
@@ -114,7 +154,7 @@ async function getPublicSignal() {
       event.repo?.name !== `${username}/${username}`
     );
 
-    const recentCommits = pushEvents
+    let recentCommits = pushEvents
       .flatMap((event) => {
         const repo = event.repo.name.replace(`${username}/`, "");
         return (event.payload?.commits || [])
@@ -122,6 +162,10 @@ async function getPublicSignal() {
           .map((commit) => ({ repo, message: commit.message.split("\n")[0], date: event.created_at }));
       })
       .slice(0, 8);
+
+    if (recentCommits.length === 0) {
+      recentCommits = await getRecentCommitsFallback();
+    }
 
     const activeRepos = [...new Set(pushEvents.map((event) => event.repo.name.replace(`${username}/`, "")))].slice(0, 4);
 

@@ -2,9 +2,19 @@
 
 <a href="https://imranisdev.top"><img src="./profile-3d-contrib/link-strip.svg" width="100%" alt="Website, LinkedIn, GitHub, and Email links" /></a>
 
+## Now
+
+<!-- AI-SNAPSHOT:START -->
+> Building and shipping practical systems across the-samaritan, kiln, OCD, finaki.
+<!-- AI-SNAPSHOT:END -->
+
 ## Skills
 
 <img src="./profile-3d-contrib/skills-flow.svg" width="100%" alt="Animated skills flow" />
+
+## 2026 Wrapped
+
+<img src="./profile-3d-contrib/wrapped-2026.svg" width="100%" alt="Imran's 2026 year wrapped: contributions, streaks, top languages, and archetype" />
 
 ## Language activity
 

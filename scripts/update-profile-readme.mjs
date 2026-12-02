@@ -4,6 +4,8 @@ const username = process.env.GITHUB_USERNAME || "imranshiundu";
 const githubToken = process.env.GITHUB_TOKEN || "";
 const groqKey = process.env.GROQ_API_KEY || "";
 const groqModel = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
+const nvidiaKey = process.env.NVIDIA_API_KEY || "";
+const nvidiaModel = process.env.NVIDIA_MODEL || "moonshotai/kimi-k3.1-pro";
 
 const readmePath = new URL("../README.md", import.meta.url);
 const activityPath = new URL("../docs/GITHUB_ACTIVITY.md", import.meta.url);
@@ -176,6 +178,52 @@ async function getPublicSignal() {
   }
 }
 
+async function nvidiaComplete(systemPrompt, userPrompt, maxTokens = 400, temperature = 0.3) {
+  if (!nvidiaKey) return null;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      return await nvidiaAttempt(systemPrompt, userPrompt, maxTokens, temperature);
+    } catch (err) {
+      console.warn("NVIDIA NIM call failed:", err.message);
+      if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, 4000));
+    }
+  }
+  return null;
+}
+
+async function nvidiaAttempt(systemPrompt, userPrompt, maxTokens, temperature) {
+    const res = await fetchWithTimeout("https://integrate.api.nvidia.com/v1/chat/completions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${nvidiaKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: nvidiaModel,
+        messages: [{ role: "system", content: systemPrompt }, { role: "user", content: userPrompt }],
+        temperature,
+        max_tokens: maxTokens,
+        chat_template_kwargs: { thinking: false }
+      })
+    }, 45000);
+    if (!res.ok) throw new Error(await res.text());
+    const data = await res.json();
+    const message = data?.choices?.[0]?.message || {};
+    const content = message.content?.trim() || "";
+    if (content) return content.split("\n").filter(Boolean).pop()?.trim() || null;
+    // If a model ignores the thinking flag, only use reasoning output when a
+    // complete </think> block exists so we never publish raw chain-of-thought.
+    const reasoning = message.reasoning_content?.trim() || "";
+    if (reasoning.includes("</think>")) {
+      const final = reasoning.split("</think>").pop()?.trim();
+      return final?.split("\n").filter(Boolean).pop()?.trim() || null;
+    }
+    return null;
+}
+
+// NVIDIA NIM first (larger models), Groq as fallback.
+async function aiComplete(systemPrompt, userPrompt, maxTokens, temperature) {
+  return (await nvidiaComplete(systemPrompt, userPrompt, maxTokens, temperature))
+    ?? (await groqComplete(systemPrompt, userPrompt, maxTokens, temperature));
+}
+
 async function groqComplete(systemPrompt, userPrompt, maxTokens = 90, temperature = 0.3) {
   if (!groqKey) return null;
   try {
@@ -200,7 +248,7 @@ async function groqComplete(systemPrompt, userPrompt, maxTokens = 90, temperatur
 
 async function getAiSnapshot(signal) {
   const fallback = `> Building and shipping practical systems across ${sentenceCaseList(signal.activeRepos)}.`;
-  const result = await groqComplete(
+  const result = await aiComplete(
     "Write one factual GitHub profile status line. Max 22 words. No emojis. No hype. Do not call the developer a founder. Do not mention location. No quotes.",
     `Developer: Imran Shiundu. Software engineer. Active repositories: ${signal.activeRepos.join(", ")}. Recent commits: ${signal.recentCommits.map((commit) => commit.message).slice(0, 4).join(" | ")}. Write one current status line.`
   );

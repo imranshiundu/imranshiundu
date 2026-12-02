@@ -5,7 +5,7 @@
 ## Now
 
 <!-- AI-SNAPSHOT:START -->
-> Building and shipping practical systems across kiln, OCD, Hoo-browser, nums.
+> Imran Shiundu is a software engineer maintaining kiln, OCD, Hoo-browser, and nums, with recent kiln work shipping 0.4.0 and updating documentation and assets.
 <!-- AI-SNAPSHOT:END -->
 
 ## Skills

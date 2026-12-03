@@ -22,16 +22,12 @@
 </table>
 
 <strong>Recent public commits:</strong><br/>
+imranshiundu: fix: cache-bust the streak-stats card so it refreshes daily<br/>
 imranshiundu: chore: remove current status section entirely<br/>
 kiln: 0.4.0<br/>
-kiln: roadmap: the Fourth Firing shipped, and the candidates named<br/>
-kiln: docs: consistency pass - the front matter says 30, the table gains its rows
+kiln: roadmap: the Fourth Firing shipped, and the candidates named
 
-<<<<<<< HEAD
-<sub>Auto-refreshed by GitHub Actions · Thu, 03 Dec 2026 01:42:41 GMT</sub>
-=======
-<sub>Auto-refreshed by GitHub Actions · Thu, 03 Dec 2026 02:07:16 GMT</sub>
->>>>>>> f963ea8 (fix: cache-bust the streak-stats card so it refreshes daily)
+<sub>Auto-refreshed by GitHub Actions · Thu, 03 Dec 2026 02:07:40 GMT</sub>
 <!-- GITHUB-SIGNAL:END -->
 
 ---

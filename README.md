@@ -2,11 +2,7 @@
 
 <a href="https://imranisdev.top"><img src="./profile-3d-contrib/link-strip.svg" width="100%" alt="Website, LinkedIn, GitHub, and Email links" /></a>
 
-## Now
-
-<!-- AI-SNAPSHOT:START -->
-> Imran Shiundu is a software engineer maintaining kiln, OCD, Hoo-browser, and nums, with recent kiln work shipping version 0.4.0, updating documentation, and adding brand assets.
-<!-- AI-SNAPSHOT:END -->
+<img src="./profile-3d-contrib/status-line.svg" width="100%" alt="Current status, generated from recent repository activity" />
 
 ## Skills
 

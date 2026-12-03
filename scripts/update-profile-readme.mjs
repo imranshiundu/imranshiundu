@@ -7,9 +7,8 @@ const groqModel = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
 const nvidiaKey = process.env.NVIDIA_API_KEY || "";
 const nvidiaModel = process.env.NVIDIA_MODEL || "moonshotai/kimi-k3.1-pro";
 
-const readmePath = new URL("../README.md", import.meta.url);
 const activityPath = new URL("../docs/GITHUB_ACTIVITY.md", import.meta.url);
-const codingSystemPath = new URL("../docs/CODING_SYSTEM.md", import.meta.url);
+const statusSvgPath = new URL("../profile-3d-contrib/status-line.svg", import.meta.url);
 const languageSvgPath = new URL("../profile-3d-contrib/language-pulse.svg", import.meta.url);
 
 const languagePalette = ["#8b5cf6", "#22c55e", "#38bdf8", "#f59e0b", "#ef4444", "#a855f7", "#14b8a6"];
@@ -319,33 +318,61 @@ function renderLanguageSvg(languageTotals) {
 </svg>\n`;
 }
 
-async function renderCodingSystem() {
-  try {
-    const raw = await fs.readFile(codingSystemPath, "utf8");
-    const ruleMatch = raw.match(/## The rule\n\n([\s\S]*?)(?=\n##)/);
-    const rule = ruleMatch?.[1]?.trim();
-    return `${rule || "Define one useful outcome. Build the smallest working improvement. Test the behavior before expanding the scope. Document the decision so another developer can continue."}
-
-[Read the full coding system](./docs/CODING_SYSTEM.md)`;
-  } catch {
-    return "Define one useful outcome. Build the smallest working improvement. Test the behavior before expanding the scope. Document the decision so another developer can continue.";
+// The AI-written status line lives inside its own SVG card, not in README prose.
+function renderStatusSvg(text) {
+  const clean = String(text || "").replace(/^>\s*/, "").trim() || "Building and shipping practical software systems.";
+  const maxChars = 96;
+  const words = clean.split(/\s+/);
+  const lines = [];
+  let line = "";
+  for (const word of words) {
+    if ((line + " " + word).trim().length > maxChars && line) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = `${line} ${word}`.trim();
+    }
   }
+  if (line) lines.push(line);
+  const visible = lines.slice(0, 2);
+  if (lines.length > 2) visible[1] = `${visible[1].slice(0, maxChars - 1).trimEnd()}…`;
+  const height = 118 + (visible.length - 1) * 20;
+
+  const texts = visible.map((content, i) =>
+    `<text x="58" y="${64 + i * 20}" fill="#cbd5e1" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="500">${escapeXml(content)}</text>`
+  ).join("\n  ");
+
+  return `<svg width="720" height="${height}" viewBox="0 0 720 ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Current status: ${escapeXml(clean)}">
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="sbar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="${height}" rx="18" fill="url(#sbg)"/>
+  <rect x="1" y="1" width="718" height="${height - 2}" rx="17" fill="none" stroke="#334155" stroke-opacity=".45"/>
+  <rect x="26" y="26" width="4" height="${height - 52}" rx="2" fill="url(#sbar)"/>
+  <text x="58" y="40" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" letter-spacing=".2em">CURRENT STATUS</text>
+  ${texts}
+</svg>
+`;
 }
 
 async function main() {
   console.log("Fetching GitHub signal...");
-  const [readme, activityPage, signal] = await Promise.all([fs.readFile(readmePath, "utf8"), fs.readFile(activityPath, "utf8"), getPublicSignal()]);
-  const [aiSnapshot, codingSystem] = await Promise.all([getAiSnapshot(signal), renderCodingSystem()]);
-
-  let updatedReadme = readme;
-  updatedReadme = replaceBlock(updatedReadme, "AI-SNAPSHOT", aiSnapshot, false);
-  updatedReadme = replaceBlock(updatedReadme, "CODING-SYSTEM", codingSystem, false);
+  const [activityPage, signal] = await Promise.all([fs.readFile(activityPath, "utf8"), getPublicSignal()]);
+  const aiSnapshot = await getAiSnapshot(signal);
 
   await fs.writeFile(languageSvgPath, renderLanguageSvg(signal.languageTotals), "utf8");
-  await fs.writeFile(readmePath, updatedReadme, "utf8");
+  await fs.writeFile(statusSvgPath, renderStatusSvg(aiSnapshot), "utf8");
   const updatedActivity = replaceBlock(activityPage, "GITHUB-SIGNAL", renderGithubSignal(signal), false);
   await fs.writeFile(activityPath, updatedActivity, "utf8");
-  console.log("README, docs activity, and language SVG refreshed.");
+  console.log("Docs activity and SVG cards refreshed.");
 }
 
 main().catch((err) => {

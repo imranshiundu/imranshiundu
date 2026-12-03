@@ -3,8 +3,15 @@ import fs from "node:fs/promises";
 const username = process.env.GITHUB_USERNAME || "imranshiundu";
 const githubToken = process.env.GITHUB_TOKEN || "";
 
+const readmePath = new URL("../README.md", import.meta.url);
 const activityPath = new URL("../docs/GITHUB_ACTIVITY.md", import.meta.url);
 const languageSvgPath = new URL("../profile-3d-contrib/language-pulse.svg", import.meta.url);
+
+// streak-stats sends max-age=86400, so a changing URL is needed to make GitHub
+// refetch the card instead of serving yesterday's cached SVG.
+function renderStreakCard() {
+  return `<img src="https://streak-stats.demolab.com?user=${username}&theme=dark&background=0D1117&ring=B794F4&fire=9F7AEA&currStreakLabel=E9D5FF&sideLabels=ffffff&currStreakNum=ffffff&sideNums=ffffff&dates=8B5CF6&refresh=${Date.now()}" width="100%" alt="Contribution Graph" />`;
+}
 
 const languagePalette = ["#8b5cf6", "#22c55e", "#38bdf8", "#f59e0b", "#ef4444", "#a855f7", "#14b8a6"];
 
@@ -237,9 +244,12 @@ function renderLanguageSvg(languageTotals) {
 
 async function main() {
   console.log("Fetching GitHub signal...");
-  const [activityPage, signal] = await Promise.all([fs.readFile(activityPath, "utf8"), getPublicSignal()]);
+  const [readme, activityPage, signal] = await Promise.all([
+    fs.readFile(readmePath, "utf8"), fs.readFile(activityPath, "utf8"), getPublicSignal()
+  ]);
 
   await fs.writeFile(languageSvgPath, renderLanguageSvg(signal.languageTotals), "utf8");
+  await fs.writeFile(readmePath, replaceBlock(readme, "STREAK-CARD", renderStreakCard(), false), "utf8");
   const updatedActivity = replaceBlock(activityPage, "GITHUB-SIGNAL", renderGithubSignal(signal), false);
   await fs.writeFile(activityPath, updatedActivity, "utf8");
   console.log("Docs activity and SVG cards refreshed.");

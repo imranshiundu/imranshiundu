@@ -16,6 +16,8 @@
 
 ## Contribution graph
 
-<img src="https://streak-stats.demolab.com?user=imranshiundu&theme=dark&background=0D1117&ring=B794F4&fire=9F7AEA&currStreakLabel=E9D5FF&sideLabels=ffffff&currStreakNum=ffffff&sideNums=ffffff&dates=8B5CF6" width="100%" alt="Contribution Graph" />
+<!-- STREAK-CARD:START -->
+<img src="https://streak-stats.demolab.com?user=imranshiundu&theme=dark&background=0D1117&ring=B794F4&fire=9F7AEA&currStreakLabel=E9D5FF&sideLabels=ffffff&currStreakNum=ffffff&sideNums=ffffff&dates=8B5CF6&refresh=1796263636217" width="100%" alt="Contribution Graph" />
+<!-- STREAK-CARD:END -->
 
 <img src="./profile-3d-contrib/build-map.svg" width="100%" alt="What I build" />

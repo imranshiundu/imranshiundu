@@ -27,7 +27,11 @@ kiln: 0.4.0<br/>
 kiln: roadmap: the Fourth Firing shipped, and the candidates named<br/>
 kiln: docs: consistency pass - the front matter says 30, the table gains its rows
 
+<<<<<<< HEAD
 <sub>Auto-refreshed by GitHub Actions · Thu, 03 Dec 2026 01:42:41 GMT</sub>
+=======
+<sub>Auto-refreshed by GitHub Actions · Thu, 03 Dec 2026 02:07:16 GMT</sub>
+>>>>>>> f963ea8 (fix: cache-bust the streak-stats card so it refreshes daily)
 <!-- GITHUB-SIGNAL:END -->
 
 ---

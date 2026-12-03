@@ -5,7 +5,7 @@
 ## Now
 
 <!-- AI-SNAPSHOT:START -->
-> Imran Shiundu is a software engineer maintaining kiln, OCD, Hoo-browser, and nums, with recent kiln work shipping 0.4.0 and updating documentation and assets.
+> Imran Shiundu is a software engineer maintaining kiln, OCD, Hoo-browser, and nums, with recent kiln work shipping version 0.4.0, updating documentation, and adding brand assets.
 <!-- AI-SNAPSHOT:END -->
 
 ## Skills

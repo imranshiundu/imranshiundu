@@ -27,7 +27,7 @@ kiln: 0.4.0<br/>
 kiln: roadmap: the Fourth Firing shipped, and the candidates named<br/>
 kiln: docs: consistency pass - the front matter says 30, the table gains its rows
 
-<sub>Auto-refreshed by GitHub Actions · Thu, 03 Dec 2026 01:42:33 GMT</sub>
+<sub>Auto-refreshed by GitHub Actions · Thu, 03 Dec 2026 01:42:41 GMT</sub>
 <!-- GITHUB-SIGNAL:END -->
 
 ---

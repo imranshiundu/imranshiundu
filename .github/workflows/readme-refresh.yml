@@ -45,8 +45,21 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add README.md docs/GITHUB_ACTIVITY.md profile-3d-contrib/language-pulse.svg profile-3d-contrib/status-line.svg profile-3d-contrib/wrapped-*.svg
-          git diff --staged --quiet || git commit -m "chore: auto-refresh README blocks [skip ci]"
-          # Other scheduled workflows commit generated files too; rebase on top of them.
-          git pull --rebase --autostash origin main || { sleep 15; git pull --rebase --autostash origin main; }
-          git push
+          # Several scheduled workflows commit generated files to the same branch.
+          # Snapshot our output, rebuild on top of the latest main, then push.
+          SNAP=$(mktemp -d)
+          mkdir -p "$SNAP/profile-3d-contrib"
+          cp README.md docs/GITHUB_ACTIVITY.md "$SNAP/"
+          cp profile-3d-contrib/language-pulse.svg profile-3d-contrib/status-line.svg profile-3d-contrib/wrapped-*.svg "$SNAP/profile-3d-contrib/"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp "$SNAP/README.md" README.md
+            cp "$SNAP/GITHUB_ACTIVITY.md" docs/GITHUB_ACTIVITY.md
+            cp "$SNAP/profile-3d-contrib/"*.svg profile-3d-contrib/
+            git add README.md docs/GITHUB_ACTIVITY.md profile-3d-contrib/language-pulse.svg profile-3d-contrib/status-line.svg profile-3d-contrib/wrapped-*.svg
+            git diff --staged --quiet && break
+            git commit -m "chore: auto-refresh README blocks [skip ci]"
+            git push && break
+            sleep 10
+          done

@@ -27,11 +27,7 @@ kiln: roadmap: the Fourth Firing shipped, and the candidates named<br/>
 kiln: docs: consistency pass - the front matter says 30, the table gains its rows<br/>
 kiln: assets: the banner - mark, wordmark, and the seven fires
 
-<<<<<<< HEAD
-<sub>Auto-refreshed by GitHub Actions · Thu, 03 Dec 2026 01:29:01 GMT</sub>
-=======
-<sub>Auto-refreshed by GitHub Actions · Thu, 03 Dec 2026 01:27:23 GMT</sub>
->>>>>>> a300b52 (feat: render AI status inside an SVG card; remove plain-text Now section)
+<sub>Auto-refreshed by GitHub Actions · Thu, 03 Dec 2026 01:31:48 GMT</sub>
 <!-- GITHUB-SIGNAL:END -->
 
 ---

@@ -2,8 +2,6 @@
 
 <a href="https://imranisdev.top"><img src="./profile-3d-contrib/link-strip.svg" width="100%" alt="Website, LinkedIn, GitHub, and Email links" /></a>
 
-<img src="./profile-3d-contrib/status-line.svg" width="100%" alt="Current status, generated from recent repository activity" />
-
 ## Skills
 
 <img src="./profile-3d-contrib/skills-flow.svg" width="100%" alt="Animated skills flow" />

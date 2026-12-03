@@ -30,9 +30,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: imranshiundu
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          NVIDIA_MODEL: ${{ vars.NVIDIA_MODEL || 'moonshotai/kimi-k3.1-pro' }}
 
       - name: Generate year wrapped card
         run: node scripts/generate-wrapped.mjs
@@ -50,14 +47,14 @@ jobs:
           SNAP=$(mktemp -d)
           mkdir -p "$SNAP/profile-3d-contrib"
           cp README.md docs/GITHUB_ACTIVITY.md "$SNAP/"
-          cp profile-3d-contrib/language-pulse.svg profile-3d-contrib/status-line.svg profile-3d-contrib/wrapped-*.svg "$SNAP/profile-3d-contrib/"
+          cp profile-3d-contrib/language-pulse.svg profile-3d-contrib/wrapped-*.svg "$SNAP/profile-3d-contrib/"
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
             cp "$SNAP/README.md" README.md
             cp "$SNAP/GITHUB_ACTIVITY.md" docs/GITHUB_ACTIVITY.md
             cp "$SNAP/profile-3d-contrib/"*.svg profile-3d-contrib/
-            git add README.md docs/GITHUB_ACTIVITY.md profile-3d-contrib/language-pulse.svg profile-3d-contrib/status-line.svg profile-3d-contrib/wrapped-*.svg
+            git add README.md docs/GITHUB_ACTIVITY.md profile-3d-contrib/language-pulse.svg profile-3d-contrib/wrapped-*.svg
             git diff --staged --quiet && break
             git commit -m "chore: auto-refresh README blocks [skip ci]"
             git push && break

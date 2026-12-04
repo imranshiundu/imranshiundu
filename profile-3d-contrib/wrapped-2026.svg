@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-<svg width="720" height="432" viewBox="0 0 720 432" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="imranshiundu's 2026 year wrapped: 8,756 contributions, 148-day streak, Locked In archetype.">
-=======
 <svg width="720" height="388" viewBox="0 0 720 388" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="imranshiundu's 2026 year wrapped: 8,762 contributions, 148-day streak, Locked In archetype.">
->>>>>>> 5232e23 (design: unify card typography and layout (Inter scale, clearer hierarchy))
   <defs>
     <linearGradient id="wbg" x1="0" y1="0" x2="0.8" y2="1">
       <stop offset="0%" stop-color="#0d1117"/>
@@ -29,13 +25,8 @@
   <text class="eyebrow" x="54" y="44">YEAR WRAPPED · 2026</text>
   <text class="handle" x="684" y="44" text-anchor="end">@imranshiundu</text>
 
-<<<<<<< HEAD
-  <text class="big" x="36" y="118">8,756</text>
-  <text x="36" y="142" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">contributions · 296 active days</text>
-=======
   <text class="display" x="36" y="113">8,762</text>
   <text class="hero-sub" x="36" y="139">contributions in 2026 · 297 active days</text>
->>>>>>> 5232e23 (design: unify card typography and layout (Inter scale, clearer hierarchy))
 
   <rect x="410" y="68" width="2" height="72" rx="1" fill="#a855f7" opacity=".8"/>
   <text class="label" x="426" y="80">ARCHETYPE</text>
@@ -45,7 +36,7 @@
   <line x1="36" y1="162" x2="684" y2="162" stroke="#30363d"/>
   <g>
     <text class="label" x="36" y="190">Pull requests</text>
-    <text class="stat-value" x="36" y="218">114</text>
+    <text class="stat-value" x="36" y="218">63</text>
   </g>
   <g>
     <text class="label" x="198" y="190">Longest streak</text>

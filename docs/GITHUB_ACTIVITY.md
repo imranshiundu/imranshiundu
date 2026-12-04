@@ -22,16 +22,12 @@
 </table>
 
 <strong>Recent public commits:</strong><br/>
+imranshiundu: design: unify card typography and layout (Inter scale, clearer hierarchy)<br/>
 imranshiundu: fix: cache-bust the streak-stats card so it refreshes daily<br/>
 imranshiundu: chore: remove current status section entirely<br/>
-kiln: 0.4.0<br/>
-kiln: roadmap: the Fourth Firing shipped, and the candidates named
+kiln: 0.4.0
 
-<<<<<<< HEAD
-<sub>Auto-refreshed by GitHub Actions · Thu, 03 Dec 2026 06:02:15 GMT</sub>
-=======
-<sub>Auto-refreshed by GitHub Actions · Fri, 04 Dec 2026 01:50:37 GMT</sub>
->>>>>>> 5232e23 (design: unify card typography and layout (Inter scale, clearer hierarchy))
+<sub>Auto-refreshed by GitHub Actions · Fri, 04 Dec 2026 01:51:29 GMT</sub>
 <!-- GITHUB-SIGNAL:END -->
 
 ---

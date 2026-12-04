@@ -27,7 +27,11 @@ imranshiundu: chore: remove current status section entirely<br/>
 kiln: 0.4.0<br/>
 kiln: roadmap: the Fourth Firing shipped, and the candidates named
 
+<<<<<<< HEAD
 <sub>Auto-refreshed by GitHub Actions · Thu, 03 Dec 2026 06:02:15 GMT</sub>
+=======
+<sub>Auto-refreshed by GitHub Actions · Fri, 04 Dec 2026 01:50:37 GMT</sub>
+>>>>>>> 5232e23 (design: unify card typography and layout (Inter scale, clearer hierarchy))
 <!-- GITHUB-SIGNAL:END -->
 
 ---

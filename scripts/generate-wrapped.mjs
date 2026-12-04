@@ -104,80 +104,101 @@ function castPersona({ stats, counts, langs }) {
   return ["Wildcard", "The year in code starts here."];
 }
 
-function chip(x, y, label, value) {
+function stat(x, label, value) {
   return `<g>
-    <rect x="${x}" y="${y}" width="156" height="56" rx="12" fill="#ffffff" fill-opacity=".035" stroke="#334155" stroke-opacity=".55"/>
-    <text x="${x + 14}" y="${y + 22}" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing=".14em">${escapeXml(label.toUpperCase())}</text>
-    <text x="${x + 14}" y="${y + 44}" fill="#f1f5f9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">${escapeXml(value)}</text>
+    <text class="label" x="${x}" y="190">${escapeXml(label)}</text>
+    <text class="stat-value" x="${x}" y="218">${escapeXml(value)}</text>
   </g>`;
 }
 
 function monthBars(monthly) {
   const max = Math.max(...monthly, 1);
   const names = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
-  const baseY = 396, maxH = 44, width = 38, gap = 17;
+  const baseY = 344, maxH = 38, width = 42, gap = 12;
   return monthly.map((value, i) => {
-    const h = Math.max((value / max) * maxH, 2);
+    const h = Math.max(Math.round((value / max) * maxH), 3);
     const x = 36 + i * (width + gap);
     const hot = value === max;
     return `<g>
-      <rect x="${x}" y="${baseY - h}" width="${width}" height="${h}" rx="4" fill="${hot ? "#a855f7" : "#38bdf8"}" opacity="${hot ? 0.95 : 0.38}"/>
-      <text x="${x + width / 2}" y="${baseY + 14}" text-anchor="middle" fill="#64748b" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700">${names[i]}</text>
+      <rect x="${x}" y="${baseY - h}" width="${width}" height="${h}" rx="3" fill="${hot ? "#a855f7" : "#475569"}" opacity="${hot ? 1 : 0.8}"/>
+      <text class="month" x="${x + width / 2}" y="${baseY + 16}" text-anchor="middle">${names[i]}</text>
     </g>`;
   }).join("\n  ");
 }
 
+function noteLines(text) {
+  const words = text.split(" ");
+  const lines = [];
+  let current = "";
+  for (const word of words) {
+    if ((current + " " + word).trim().length > 46 && current) {
+      lines.push(current);
+      current = word;
+    } else {
+      current = `${current} ${word}`.trim();
+    }
+  }
+  if (current) lines.push(current);
+  return lines.slice(0, 2);
+}
+
 function render({ stats, counts, langs, topRepo, persona }) {
   const [archetype, roleNote] = persona;
-  const noteLines = roleNote.length > 52 ? [roleNote.slice(0, roleNote.lastIndexOf(" ", 52)), roleNote.slice(roleNote.lastIndexOf(" ", 52) + 1)] : [roleNote];
-  return `<svg width="720" height="432" viewBox="0 0 720 432" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeXml(username)}'s ${year} year wrapped: ${fmt(stats.total)} contributions, ${stats.maxStreak}-day streak, ${escapeXml(archetype)} archetype.">
+  const note = noteLines(roleNote);
+  const values = [
+    ["Pull requests", fmt(counts.prs)],
+    ["Longest streak", `${stats.maxStreak} days`],
+    ["Busiest month", stats.busiestMonth],
+    ["Top language", langs[0]?.name || "N/A"]
+  ];
+  const detail = [
+    `Best day ${fmt(stats.maxDay)}`,
+    `Busiest ${stats.busiestDay}`,
+    `Top repo ${topRepo ? topRepo.name : "N/A"}`,
+    `Reviews ${fmt(counts.reviews)}`
+  ].join("  ·  ");
+
+  return `<svg width="720" height="388" viewBox="0 0 720 388" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeXml(username)}'s ${year} year wrapped: ${fmt(stats.total)} contributions, ${stats.maxStreak}-day streak, ${escapeXml(archetype)} archetype.">
   <defs>
-    <linearGradient id="wbg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b0f19"/>
-      <stop offset="58%" stop-color="#111827"/>
-      <stop offset="100%" stop-color="#14101f"/>
-    </linearGradient>
-    <linearGradient id="waccent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#a855f7"/>
-      <stop offset="50%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#f59e0b"/>
+    <linearGradient id="wbg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#141824"/>
     </linearGradient>
     <style>
-      .eyebrow{font:800 11px Inter,Segoe UI,Arial,sans-serif;fill:#94a3b8;letter-spacing:.2em}
-      .big{font:800 54px Inter,Segoe UI,Arial,sans-serif;fill:url(#waccent);letter-spacing:-1px}
-      .persona{font:800 24px Inter,Segoe UI,Arial,sans-serif;fill:#f8fafc}
+      .eyebrow{font:600 10px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#64748b;letter-spacing:1.6px}
+      .handle{font:500 10px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#64748b}
+      .display{font:700 46px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#f8fafc;letter-spacing:-1.5px}
+      .hero-sub{font:400 13px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#94a3b8}
+      .archetype{font:600 19px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#e2e8f0;letter-spacing:-.3px}
+      .note{font:400 11px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#94a3b8}
+      .label{font:600 9px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#64748b;letter-spacing:1.4px}
+      .stat-value{font:600 18px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#e2e8f0;letter-spacing:-.3px}
+      .detail{font:400 11px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#64748b}
+      .month{font:600 9px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#64748b}
     </style>
   </defs>
 
-  <rect width="720" height="432" rx="24" fill="url(#wbg)"/>
-  <rect x="1" y="1" width="718" height="430" rx="23" fill="none" stroke="#334155" stroke-opacity=".45"/>
-  <circle cx="668" cy="30" r="80" fill="#8b5cf6" opacity=".1"/>
-  <circle cx="40" cy="420" r="60" fill="#38bdf8" opacity=".05"/>
+  <rect width="720" height="388" rx="20" fill="url(#wbg)"/>
+  <rect x="1" y="1" width="718" height="386" rx="19" fill="none" stroke="#30363d"/>
 
-  <text class="eyebrow" x="36" y="46">${year} · YEAR WRAPPED</text>
-  <text class="eyebrow" x="684" y="46" text-anchor="end">@${escapeXml(username)}</text>
+  <circle cx="40" cy="40" r="3" fill="#a855f7"/>
+  <text class="eyebrow" x="54" y="44">YEAR WRAPPED · ${year}</text>
+  <text class="handle" x="684" y="44" text-anchor="end">@${escapeXml(username)}</text>
 
-  <text class="big" x="36" y="118">${fmt(stats.total)}</text>
-  <text x="36" y="142" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">contributions · ${stats.activeDays} active days</text>
+  <text class="display" x="36" y="113">${fmt(stats.total)}</text>
+  <text class="hero-sub" x="36" y="139">contributions in ${year} · ${stats.activeDays} active days</text>
 
-  <text x="410" y="76" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing=".18em">ARCHETYPE</text>
-  <text class="persona" x="410" y="102">${escapeXml(archetype)}</text>
-  <text x="410" y="122" fill="#cbd5e1" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11">${escapeXml(noteLines[0])}</text>
-  ${noteLines[1] ? `<text x="410" y="136" fill="#cbd5e1" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11">${escapeXml(noteLines[1])}</text>` : ""}
+  <rect x="410" y="68" width="2" height="72" rx="1" fill="#a855f7" opacity=".8"/>
+  <text class="label" x="426" y="80">ARCHETYPE</text>
+  <text class="archetype" x="426" y="106">${escapeXml(archetype)}</text>
+  ${note.map((line, i) => `<text class="note" x="426" y="${124 + i * 16}">${escapeXml(line)}</text>`).join("\n  ")}
 
-  ${chip(36, 162, "Pull requests", fmt(counts.prs))}
-  ${chip(204, 162, "Reviews", fmt(counts.reviews))}
-  ${chip(372, 162, "Longest streak", `${stats.maxStreak} days`)}
-  ${chip(540, 162, "Best day", `${fmt(stats.maxDay)}`)}
-  ${chip(36, 230, "Busiest month", escapeXml(stats.busiestMonth))}
-  ${chip(204, 230, "Busiest day", escapeXml(stats.busiestDay))}
-  ${chip(372, 230, "Top language", escapeXml(langs[0]?.name || "N/A"))}
-  ${chip(540, 230, "Top repo", escapeXml(topRepo ? topRepo.name.slice(0, 14) : "N/A"))}
+  <line x1="36" y1="162" x2="684" y2="162" stroke="#30363d"/>
+  ${values.map(([label, value], i) => stat(36 + i * 162, label, value)).join("\n  ")}
+  <text class="detail" x="36" y="250">${escapeXml(detail)}</text>
 
-  <text x="36" y="322" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing=".18em">MONTHLY RHYTHM</text>
+  <text class="label" x="36" y="292">MONTHLY RHYTHM</text>
   ${monthBars(stats.monthly)}
-
-  <rect x="36" y="416" width="648" height="2" rx="1" fill="url(#waccent)" opacity=".65"/>
 </svg>
 `;
 }

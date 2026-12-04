@@ -1,128 +1,113 @@
+<<<<<<< HEAD
 <svg width="720" height="432" viewBox="0 0 720 432" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="imranshiundu's 2026 year wrapped: 8,756 contributions, 148-day streak, Locked In archetype.">
+=======
+<svg width="720" height="388" viewBox="0 0 720 388" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="imranshiundu's 2026 year wrapped: 8,762 contributions, 148-day streak, Locked In archetype.">
+>>>>>>> 5232e23 (design: unify card typography and layout (Inter scale, clearer hierarchy))
   <defs>
-    <linearGradient id="wbg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b0f19"/>
-      <stop offset="58%" stop-color="#111827"/>
-      <stop offset="100%" stop-color="#14101f"/>
-    </linearGradient>
-    <linearGradient id="waccent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#a855f7"/>
-      <stop offset="50%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#f59e0b"/>
+    <linearGradient id="wbg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#141824"/>
     </linearGradient>
     <style>
-      .eyebrow{font:800 11px Inter,Segoe UI,Arial,sans-serif;fill:#94a3b8;letter-spacing:.2em}
-      .big{font:800 54px Inter,Segoe UI,Arial,sans-serif;fill:url(#waccent);letter-spacing:-1px}
-      .persona{font:800 24px Inter,Segoe UI,Arial,sans-serif;fill:#f8fafc}
+      .eyebrow{font:600 10px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#64748b;letter-spacing:1.6px}
+      .handle{font:500 10px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#64748b}
+      .display{font:700 46px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#f8fafc;letter-spacing:-1.5px}
+      .hero-sub{font:400 13px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#94a3b8}
+      .archetype{font:600 19px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#e2e8f0;letter-spacing:-.3px}
+      .note{font:400 11px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#94a3b8}
+      .label{font:600 9px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#64748b;letter-spacing:1.4px}
+      .stat-value{font:600 18px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#e2e8f0;letter-spacing:-.3px}
+      .detail{font:400 11px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#64748b}
+      .month{font:600 9px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#64748b}
     </style>
   </defs>
 
-  <rect width="720" height="432" rx="24" fill="url(#wbg)"/>
-  <rect x="1" y="1" width="718" height="430" rx="23" fill="none" stroke="#334155" stroke-opacity=".45"/>
-  <circle cx="668" cy="30" r="80" fill="#8b5cf6" opacity=".1"/>
-  <circle cx="40" cy="420" r="60" fill="#38bdf8" opacity=".05"/>
+  <rect width="720" height="388" rx="20" fill="url(#wbg)"/>
+  <rect x="1" y="1" width="718" height="386" rx="19" fill="none" stroke="#30363d"/>
 
-  <text class="eyebrow" x="36" y="46">2026 · YEAR WRAPPED</text>
-  <text class="eyebrow" x="684" y="46" text-anchor="end">@imranshiundu</text>
+  <circle cx="40" cy="40" r="3" fill="#a855f7"/>
+  <text class="eyebrow" x="54" y="44">YEAR WRAPPED · 2026</text>
+  <text class="handle" x="684" y="44" text-anchor="end">@imranshiundu</text>
 
+<<<<<<< HEAD
   <text class="big" x="36" y="118">8,756</text>
   <text x="36" y="142" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">contributions · 296 active days</text>
+=======
+  <text class="display" x="36" y="113">8,762</text>
+  <text class="hero-sub" x="36" y="139">contributions in 2026 · 297 active days</text>
+>>>>>>> 5232e23 (design: unify card typography and layout (Inter scale, clearer hierarchy))
 
-  <text x="410" y="76" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing=".18em">ARCHETYPE</text>
-  <text class="persona" x="410" y="102">Locked In</text>
-  <text x="410" y="122" fill="#cbd5e1" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11">Showed up on 296 different days this year.</text>
-  
+  <rect x="410" y="68" width="2" height="72" rx="1" fill="#a855f7" opacity=".8"/>
+  <text class="label" x="426" y="80">ARCHETYPE</text>
+  <text class="archetype" x="426" y="106">Locked In</text>
+  <text class="note" x="426" y="124">Showed up on 297 different days this year.</text>
 
+  <line x1="36" y1="162" x2="684" y2="162" stroke="#30363d"/>
   <g>
-    <rect x="36" y="162" width="156" height="56" rx="12" fill="#ffffff" fill-opacity=".035" stroke="#334155" stroke-opacity=".55"/>
-    <text x="50" y="184" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing=".14em">PULL REQUESTS</text>
-    <text x="50" y="206" fill="#f1f5f9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">63</text>
+    <text class="label" x="36" y="190">Pull requests</text>
+    <text class="stat-value" x="36" y="218">114</text>
   </g>
   <g>
-    <rect x="204" y="162" width="156" height="56" rx="12" fill="#ffffff" fill-opacity=".035" stroke="#334155" stroke-opacity=".55"/>
-    <text x="218" y="184" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing=".14em">REVIEWS</text>
-    <text x="218" y="206" fill="#f1f5f9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">0</text>
+    <text class="label" x="198" y="190">Longest streak</text>
+    <text class="stat-value" x="198" y="218">148 days</text>
   </g>
   <g>
-    <rect x="372" y="162" width="156" height="56" rx="12" fill="#ffffff" fill-opacity=".035" stroke="#334155" stroke-opacity=".55"/>
-    <text x="386" y="184" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing=".14em">LONGEST STREAK</text>
-    <text x="386" y="206" fill="#f1f5f9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">148 days</text>
+    <text class="label" x="360" y="190">Busiest month</text>
+    <text class="stat-value" x="360" y="218">May</text>
   </g>
   <g>
-    <rect x="540" y="162" width="156" height="56" rx="12" fill="#ffffff" fill-opacity=".035" stroke="#334155" stroke-opacity=".55"/>
-    <text x="554" y="184" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing=".14em">BEST DAY</text>
-    <text x="554" y="206" fill="#f1f5f9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">395</text>
+    <text class="label" x="522" y="190">Top language</text>
+    <text class="stat-value" x="522" y="218">JavaScript</text>
   </g>
-  <g>
-    <rect x="36" y="230" width="156" height="56" rx="12" fill="#ffffff" fill-opacity=".035" stroke="#334155" stroke-opacity=".55"/>
-    <text x="50" y="252" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing=".14em">BUSIEST MONTH</text>
-    <text x="50" y="274" fill="#f1f5f9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">May</text>
-  </g>
-  <g>
-    <rect x="204" y="230" width="156" height="56" rx="12" fill="#ffffff" fill-opacity=".035" stroke="#334155" stroke-opacity=".55"/>
-    <text x="218" y="252" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing=".14em">BUSIEST DAY</text>
-    <text x="218" y="274" fill="#f1f5f9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">Sundays</text>
-  </g>
-  <g>
-    <rect x="372" y="230" width="156" height="56" rx="12" fill="#ffffff" fill-opacity=".035" stroke="#334155" stroke-opacity=".55"/>
-    <text x="386" y="252" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing=".14em">TOP LANGUAGE</text>
-    <text x="386" y="274" fill="#f1f5f9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">JavaScript</text>
-  </g>
-  <g>
-    <rect x="540" y="230" width="156" height="56" rx="12" fill="#ffffff" fill-opacity=".035" stroke="#334155" stroke-opacity=".55"/>
-    <text x="554" y="252" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing=".14em">TOP REPO</text>
-    <text x="554" y="274" fill="#f1f5f9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="800">Jarvis</text>
-  </g>
+  <text class="detail" x="36" y="250">Best day 395  ·  Busiest Sundays  ·  Top repo Jarvis  ·  Reviews 0</text>
 
-  <text x="36" y="322" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing=".18em">MONTHLY RHYTHM</text>
+  <text class="label" x="36" y="292">MONTHLY RHYTHM</text>
   <g>
-      <rect x="36" y="390.2939015429831" width="38" height="5.7060984570169" rx="4" fill="#38bdf8" opacity="0.38"/>
-      <text x="55" y="410" text-anchor="middle" fill="#64748b" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700">J</text>
+      <rect x="36" y="339" width="42" height="5" rx="3" fill="#475569" opacity="0.8"/>
+      <text class="month" x="57" y="360" text-anchor="middle">J</text>
     </g>
   <g>
-      <rect x="91" y="394" width="38" height="2" rx="4" fill="#38bdf8" opacity="0.38"/>
-      <text x="110" y="410" text-anchor="middle" fill="#64748b" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700">F</text>
+      <rect x="90" y="341" width="42" height="3" rx="3" fill="#475569" opacity="0.8"/>
+      <text class="month" x="111" y="360" text-anchor="middle">F</text>
     </g>
   <g>
-      <rect x="146" y="393.60764144011756" width="38" height="2.3923585598824393" rx="4" fill="#38bdf8" opacity="0.38"/>
-      <text x="165" y="410" text-anchor="middle" fill="#64748b" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700">M</text>
+      <rect x="144" y="341" width="42" height="3" rx="3" fill="#475569" opacity="0.8"/>
+      <text class="month" x="165" y="360" text-anchor="middle">M</text>
     </g>
   <g>
-      <rect x="201" y="387.36811168258635" width="38" height="8.631888317413667" rx="4" fill="#38bdf8" opacity="0.38"/>
-      <text x="220" y="410" text-anchor="middle" fill="#64748b" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700">A</text>
+      <rect x="198" y="337" width="42" height="7" rx="3" fill="#475569" opacity="0.8"/>
+      <text class="month" x="219" y="360" text-anchor="middle">A</text>
     </g>
   <g>
-      <rect x="256" y="352" width="38" height="44" rx="4" fill="#a855f7" opacity="0.95"/>
-      <text x="275" y="410" text-anchor="middle" fill="#64748b" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700">M</text>
+      <rect x="252" y="306" width="42" height="38" rx="3" fill="#a855f7" opacity="1"/>
+      <text class="month" x="273" y="360" text-anchor="middle">M</text>
     </g>
   <g>
-      <rect x="311" y="391.6840558412932" width="38" height="4.3159441587068335" rx="4" fill="#38bdf8" opacity="0.38"/>
-      <text x="330" y="410" text-anchor="middle" fill="#64748b" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700">J</text>
+      <rect x="306" y="340" width="42" height="4" rx="3" fill="#475569" opacity="0.8"/>
+      <text class="month" x="327" y="360" text-anchor="middle">J</text>
     </g>
   <g>
-      <rect x="366" y="380.7567964731815" width="38" height="15.243203526818517" rx="4" fill="#38bdf8" opacity="0.38"/>
-      <text x="385" y="410" text-anchor="middle" fill="#64748b" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700">J</text>
+      <rect x="360" y="331" width="42" height="13" rx="3" fill="#475569" opacity="0.8"/>
+      <text class="month" x="381" y="360" text-anchor="middle">J</text>
     </g>
   <g>
-      <rect x="421" y="379.6576047024247" width="38" height="16.34239529757531" rx="4" fill="#38bdf8" opacity="0.38"/>
-      <text x="440" y="410" text-anchor="middle" fill="#64748b" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700">A</text>
+      <rect x="414" y="330" width="42" height="14" rx="3" fill="#475569" opacity="0.8"/>
+      <text class="month" x="435" y="360" text-anchor="middle">A</text>
     </g>
   <g>
-      <rect x="476" y="383.52094048493757" width="38" height="12.479059515062454" rx="4" fill="#38bdf8" opacity="0.38"/>
-      <text x="495" y="410" text-anchor="middle" fill="#64748b" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700">S</text>
+      <rect x="468" y="333" width="42" height="11" rx="3" fill="#475569" opacity="0.8"/>
+      <text class="month" x="489" y="360" text-anchor="middle">S</text>
     </g>
   <g>
-      <rect x="531" y="378.41293166789126" width="38" height="17.587068332108743" rx="4" fill="#38bdf8" opacity="0.38"/>
-      <text x="550" y="410" text-anchor="middle" fill="#64748b" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700">O</text>
+      <rect x="522" y="329" width="42" height="15" rx="3" fill="#475569" opacity="0.8"/>
+      <text class="month" x="543" y="360" text-anchor="middle">O</text>
     </g>
   <g>
-      <rect x="586" y="383.2299779573843" width="38" height="12.770022042615725" rx="4" fill="#38bdf8" opacity="0.38"/>
-      <text x="605" y="410" text-anchor="middle" fill="#64748b" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700">N</text>
+      <rect x="576" y="333" width="42" height="11" rx="3" fill="#475569" opacity="0.8"/>
+      <text class="month" x="597" y="360" text-anchor="middle">N</text>
     </g>
   <g>
-      <rect x="641" y="394" width="38" height="2" rx="4" fill="#38bdf8" opacity="0.38"/>
-      <text x="660" y="410" text-anchor="middle" fill="#64748b" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9" font-weight="700">D</text>
+      <rect x="630" y="341" width="42" height="3" rx="3" fill="#475569" opacity="0.8"/>
+      <text class="month" x="651" y="360" text-anchor="middle">D</text>
     </g>
-
-  <rect x="36" y="416" width="648" height="2" rx="1" fill="url(#waccent)" opacity=".65"/>
 </svg>

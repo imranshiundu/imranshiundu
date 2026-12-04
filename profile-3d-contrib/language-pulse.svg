@@ -1,19 +1,25 @@
-<svg width="720" height="160" viewBox="0 0 720 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Language activity generated from public repository language data">
-  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d1117"/><stop offset="100%" stop-color="#161b22"/></linearGradient></defs>
-  <rect width="720" height="160" rx="18" fill="url(#bg)"/>
-  <text x="28" y="38" fill="#f8fafc" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Language activity</text>
-  <text x="28" y="61" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12">Generated from GitHub public repository language bytes</text>
-  <rect x="28" y="82" width="664" height="18" rx="9" fill="#30363d"/>
-  <rect x="28.00" y="82" width="415.14" height="18" rx="9" fill="#8b5cf6"><animate attributeName="opacity" values="0.72;1;0.72" dur="2.40s" repeatCount="indefinite"/></rect>
-  <rect x="443.14" y="82" width="137.43" height="18" rx="9" fill="#22c55e"><animate attributeName="opacity" values="0.72;1;0.72" dur="2.64s" repeatCount="indefinite"/></rect>
-  <rect x="580.57" y="82" width="46.56" height="18" rx="9" fill="#38bdf8"><animate attributeName="opacity" values="0.72;1;0.72" dur="2.88s" repeatCount="indefinite"/></rect>
-  <rect x="627.13" y="82" width="25.11" height="18" rx="9" fill="#f59e0b"><animate attributeName="opacity" values="0.72;1;0.72" dur="3.12s" repeatCount="indefinite"/></rect>
-  <rect x="652.24" y="82" width="20.60" height="18" rx="9" fill="#ef4444"><animate attributeName="opacity" values="0.72;1;0.72" dur="3.36s" repeatCount="indefinite"/></rect>
-  <rect x="672.84" y="82" width="19.16" height="18" rx="9" fill="#a855f7"><animate attributeName="opacity" values="0.72;1;0.72" dur="3.60s" repeatCount="indefinite"/></rect>
-  <g><circle cx="30" cy="120" r="4" fill="#8b5cf6"/><text x="40" y="124" fill="#e2e8f0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12">TypeScript 63%</text></g>
-  <g><circle cx="240" cy="120" r="4" fill="#22c55e"/><text x="250" y="124" fill="#e2e8f0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12">Python 21%</text></g>
-  <g><circle cx="450" cy="120" r="4" fill="#38bdf8"/><text x="460" y="124" fill="#e2e8f0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12">Go 7%</text></g>
-  <g><circle cx="30" cy="138" r="4" fill="#f59e0b"/><text x="40" y="142" fill="#e2e8f0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12">Dart 4%</text></g>
-  <g><circle cx="240" cy="138" r="4" fill="#ef4444"/><text x="250" y="142" fill="#e2e8f0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12">C 3%</text></g>
-  <g><circle cx="450" cy="138" r="4" fill="#a855f7"/><text x="460" y="142" fill="#e2e8f0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12">Swift 3%</text></g>
+<svg width="720" height="168" viewBox="0 0 720 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Language activity generated from public repository language data">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#0d1117"/><stop offset="100%" stop-color="#161b22"/></linearGradient><style>
+      .la-title{font:600 14px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#f8fafc;letter-spacing:-.3px}
+      .la-sub{font:400 10px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#64748b;letter-spacing:.4px}
+      .la-name{font:500 11px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#cbd5e1}
+      .la-pct{font:500 11px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#64748b}
+    </style></defs>
+  <rect width="720" height="168" rx="18" fill="url(#bg)"/>
+  <rect x="1" y="1" width="718" height="166" rx="17" fill="none" stroke="#30363d"/>
+  <text class="la-title" x="28" y="40">Language activity</text>
+  <text class="la-sub" x="28" y="60">GITHUB PUBLIC REPOSITORY LANGUAGE BYTES</text>
+  <rect x="28" y="82" width="664" height="16" rx="8" fill="#30363d"/>
+  <rect x="28.00" y="82" width="415.14" height="16" rx="8" fill="#8b5cf6"><animate attributeName="opacity" values="0.78;1;0.78" dur="2.40s" repeatCount="indefinite"/></rect>
+  <rect x="443.14" y="82" width="137.43" height="16" rx="8" fill="#22c55e"><animate attributeName="opacity" values="0.78;1;0.78" dur="2.64s" repeatCount="indefinite"/></rect>
+  <rect x="580.57" y="82" width="46.56" height="16" rx="8" fill="#38bdf8"><animate attributeName="opacity" values="0.78;1;0.78" dur="2.88s" repeatCount="indefinite"/></rect>
+  <rect x="627.13" y="82" width="25.11" height="16" rx="8" fill="#f59e0b"><animate attributeName="opacity" values="0.78;1;0.78" dur="3.12s" repeatCount="indefinite"/></rect>
+  <rect x="652.24" y="82" width="20.60" height="16" rx="8" fill="#ef4444"><animate attributeName="opacity" values="0.78;1;0.78" dur="3.36s" repeatCount="indefinite"/></rect>
+  <rect x="672.84" y="82" width="19.16" height="16" rx="8" fill="#a855f7"><animate attributeName="opacity" values="0.78;1;0.78" dur="3.60s" repeatCount="indefinite"/></rect>
+  <g><circle cx="30" cy="116" r="3.5" fill="#8b5cf6"/><text class="la-name" x="40" y="120">TypeScript<tspan class="la-pct" dx="6">63%</tspan></text></g>
+  <g><circle cx="250" cy="116" r="3.5" fill="#22c55e"/><text class="la-name" x="260" y="120">Python<tspan class="la-pct" dx="6">21%</tspan></text></g>
+  <g><circle cx="470" cy="116" r="3.5" fill="#38bdf8"/><text class="la-name" x="480" y="120">Go<tspan class="la-pct" dx="6">7%</tspan></text></g>
+  <g><circle cx="30" cy="138" r="3.5" fill="#f59e0b"/><text class="la-name" x="40" y="142">Dart<tspan class="la-pct" dx="6">4%</tspan></text></g>
+  <g><circle cx="250" cy="138" r="3.5" fill="#ef4444"/><text class="la-name" x="260" y="142">C<tspan class="la-pct" dx="6">3%</tspan></text></g>
+  <g><circle cx="470" cy="138" r="3.5" fill="#a855f7"/><text class="la-name" x="480" y="142">Swift<tspan class="la-pct" dx="6">3%</tspan></text></g>
 </svg>

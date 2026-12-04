@@ -198,49 +198,61 @@ ${renderRecentCommits(signal)}
 <sub>Auto-refreshed by GitHub Actions · ${now}</sub>`;
 }
 
+const FONT = "Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif";
+
+function languageLabelStyle() {
+  return `<style>
+      .la-title{font:600 14px ${FONT};fill:#f8fafc;letter-spacing:-.3px}
+      .la-sub{font:400 10px ${FONT};fill:#64748b;letter-spacing:.4px}
+      .la-name{font:500 11px ${FONT};fill:#cbd5e1}
+      .la-pct{font:500 11px ${FONT};fill:#64748b}
+    </style>`;
+}
+
 function renderLanguageSvg(languageTotals) {
   const entries = Object.entries(languageTotals).filter(([, bytes]) => bytes > 0).sort((a, b) => b[1] - a[1]).slice(0, 6);
 
   if (entries.length === 0) {
-    return `<svg width="720" height="132" viewBox="0 0 720 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Language activity awaiting GitHub data">
-  <rect width="720" height="132" rx="18" fill="#0d1117"/>
-  <text x="28" y="42" fill="#f8fafc" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Language activity</text>
-  <text x="28" y="70" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13">Waiting for GitHub Actions to fetch public repository language data.</text>
-  <rect x="28" y="92" width="664" height="12" rx="6" fill="#30363d"/>
+    return `<svg width="720" height="168" viewBox="0 0 720 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Language activity awaiting GitHub data">
+  <defs>${languageLabelStyle()}</defs>
+  <rect width="720" height="168" rx="18" fill="#0d1117"/>
+  <text class="la-title" x="28" y="40">Language activity</text>
+  <text class="la-sub" x="28" y="60">Waiting for public repository language data</text>
+  <rect x="28" y="82" width="664" height="16" rx="8" fill="#30363d"/>
 </svg>\n`;
   }
 
   const total = entries.reduce((sum, [, bytes]) => sum + bytes, 0);
   let x = 28;
   const barY = 82;
-  const barHeight = 18;
+  const barHeight = 16;
   const barWidth = 664;
 
   const segments = entries.map(([language, bytes], index) => {
     const width = Math.max((bytes / total) * barWidth, index === entries.length - 1 ? 0 : 18);
-    const segment = `<rect x="${x.toFixed(2)}" y="${barY}" width="${width.toFixed(2)}" height="${barHeight}" rx="9" fill="${languagePalette[index % languagePalette.length]}"><animate attributeName="opacity" values="0.72;1;0.72" dur="${(2.4 + index * 0.24).toFixed(2)}s" repeatCount="indefinite"/></rect>`;
+    const segment = `<rect x="${x.toFixed(2)}" y="${barY}" width="${width.toFixed(2)}" height="${barHeight}" rx="8" fill="${languagePalette[index % languagePalette.length]}"><animate attributeName="opacity" values="0.78;1;0.78" dur="${(2.4 + index * 0.24).toFixed(2)}s" repeatCount="indefinite"/></rect>`;
     x += width;
     return segment;
   }).join("\n  ");
 
   const labels = entries.map(([language, bytes], index) => {
     const pct = Math.round((bytes / total) * 100);
-    const labelX = 30 + (index % 3) * 210;
-    const labelY = 124 + Math.floor(index / 3) * 18;
-    return `<g><circle cx="${labelX}" cy="${labelY - 4}" r="4" fill="${languagePalette[index % languagePalette.length]}"/><text x="${labelX + 10}" y="${labelY}" fill="#e2e8f0" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12">${escapeXml(language)} ${pct}%</text></g>`;
+    const labelX = 30 + (index % 3) * 220;
+    const labelY = 120 + Math.floor(index / 3) * 22;
+    return `<g><circle cx="${labelX}" cy="${labelY - 4}" r="3.5" fill="${languagePalette[index % languagePalette.length]}"/><text class="la-name" x="${labelX + 10}" y="${labelY}">${escapeXml(language)}<tspan class="la-pct" dx="6">${pct}%</tspan></text></g>`;
   }).join("\n  ");
 
-  return `<svg width="720" height="160" viewBox="0 0 720 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Language activity generated from public repository language data">
-  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d1117"/><stop offset="100%" stop-color="#161b22"/></linearGradient></defs>
-  <rect width="720" height="160" rx="18" fill="url(#bg)"/>
-  <text x="28" y="38" fill="#f8fafc" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Language activity</text>
-  <text x="28" y="61" fill="#94a3b8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12">Generated from GitHub public repository language bytes</text>
-  <rect x="28" y="82" width="664" height="18" rx="9" fill="#30363d"/>
+  return `<svg width="720" height="168" viewBox="0 0 720 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Language activity generated from public repository language data">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#0d1117"/><stop offset="100%" stop-color="#161b22"/></linearGradient>${languageLabelStyle()}</defs>
+  <rect width="720" height="168" rx="18" fill="url(#bg)"/>
+  <rect x="1" y="1" width="718" height="166" rx="17" fill="none" stroke="#30363d"/>
+  <text class="la-title" x="28" y="40">Language activity</text>
+  <text class="la-sub" x="28" y="60">GITHUB PUBLIC REPOSITORY LANGUAGE BYTES</text>
+  <rect x="28" y="82" width="664" height="16" rx="8" fill="#30363d"/>
   ${segments}
   ${labels}
 </svg>\n`;
 }
-
 
 async function main() {
   console.log("Fetching GitHub signal...");

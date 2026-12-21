@@ -38,13 +38,13 @@
       <g class="track" fill="none">
         <circle r="138" stroke="#fff8e7" stroke-width="5" stroke-dasharray="34 4 9 390" opacity=".72"/>
         <circle r="93" stroke="#fff8e7" stroke-width="9" stroke-dasharray="16 6 36 232" opacity=".24"/>
-        <circle r="117" pathLength="1" transform="rotate(-90.0000)" stroke="#55e6c4" stroke-width="24" stroke-dasharray="0.5397477 1"/>
-        <circle r="117" pathLength="1" transform="rotate(104.3092)" stroke="#ff824d" stroke-width="24" stroke-dasharray="0.1786844 1"/>
-        <circle r="117" pathLength="1" transform="rotate(168.6355)" stroke="#75bcff" stroke-width="24" stroke-dasharray="0.0605332 1"/>
-        <circle r="117" pathLength="1" transform="rotate(190.4275)" stroke="#ffca39" stroke-width="24" stroke-dasharray="0.0326475 1"/>
-        <circle r="117" pathLength="1" transform="rotate(202.1806)" stroke="#ff6593" stroke-width="24" stroke-dasharray="0.0267856 1"/>
-        <circle r="117" pathLength="1" transform="rotate(211.8234)" stroke="#bc97ff" stroke-width="24" stroke-dasharray="0.0249104 1"/>
-        <circle r="117" pathLength="1" transform="rotate(220.7911)" stroke="#fff8e7" stroke-width="24" stroke-dasharray="0.1366913 1"/>
+        <circle r="117" pathLength="1" transform="rotate(-90.0000)" stroke="#55e6c4" stroke-width="24" stroke-dasharray="0.5397649 1"/>
+        <circle r="117" pathLength="1" transform="rotate(104.3154)" stroke="#ff824d" stroke-width="24" stroke-dasharray="0.1786901 1"/>
+        <circle r="117" pathLength="1" transform="rotate(168.6438)" stroke="#75bcff" stroke-width="24" stroke-dasharray="0.0605351 1"/>
+        <circle r="117" pathLength="1" transform="rotate(190.4364)" stroke="#ffca39" stroke-width="24" stroke-dasharray="0.0326485 1"/>
+        <circle r="117" pathLength="1" transform="rotate(202.1899)" stroke="#ff6593" stroke-width="24" stroke-dasharray="0.0267864 1"/>
+        <circle r="117" pathLength="1" transform="rotate(211.8330)" stroke="#bc97ff" stroke-width="24" stroke-dasharray="0.0249112 1"/>
+        <circle r="117" pathLength="1" transform="rotate(220.8010)" stroke="#fff8e7" stroke-width="24" stroke-dasharray="0.1366638 1"/>
       </g>
       <circle r="79" fill="#8cead9" stroke-width="4"/>
       <path d="M-66-17l6 6 8-8-4 13 6 8-9-2-8 5 3-10ZM45 27l4 7 9 1-8 4-3 8-2-8-9-3 8-2Z" fill="#fff8e7" stroke="none"/>

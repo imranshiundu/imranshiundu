@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=6D28D9,9F7AEA&height=120&text=GitHub%20Activity&fontSize=36&fontColor=FFFFFF&fontAlignY=42&animation=twinkling&font=Outfit&desc=imranshiundu%20%C2%B7%20live%20data%20%C2%B7%20auto-refreshed%20daily&descAlignY=62&descSize=14" width="100%" alt="GitHub Activity" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=6D28D9,9F7AEA&height=120&text=GitHub%20Activity&fontSize=36&fontColor=FFFFFF&fontAlignY=42&animation=twinkling&font=Outfit&desc=imranshiundu%20%C2%B7%20live%20data%20%C2%B7%20auto-refreshed&descAlignY=62&descSize=14" width="100%" alt="GitHub Activity" />
 
 <br />
 
@@ -15,19 +15,17 @@
 <!-- GITHUB-SIGNAL:START -->
 <table width="100%">
 <tr>
-<td align="center" width="33%"><strong>Public repositories</strong><br/>182</td>
+<td align="center" width="33%"><strong>Public repositories</strong><br/>183</td>
 <td align="center" width="33%"><strong>Followers</strong><br/>47</td>
-<td align="center" width="33%"><strong>Total stars</strong><br/>19</td>
+<td align="center" width="33%"><strong>Stars on original repositories</strong><br/>19</td>
 </tr>
 </table>
 
-<strong>Recent public commits:</strong><br/>
-imranshiundu: Give my profile a Nairobi skyline, interactive payment puzzle and animated pilot<br/>
-imranshiundu: design: unify card typography and layout (Inter scale, clearer hierarchy)<br/>
-imranshiundu: fix: cache-bust the streak-stats card so it refreshes daily<br/>
-imranshiundu: chore: remove current status section entirely
-
-<sub>Auto-refreshed by GitHub Actions · Mon, 21 Dec 2026 07:00:55 GMT</sub>
+<strong>Recent public commits</strong><br/>
+<code>imranshiundu: Give my profile a Nairobi skyline, interactive payment puzzle and animated pilot</code><br/>
+<code>imranshiundu: design: unify card typography and layout (Inter scale, clearer hierarchy)</code><br/>
+<code>imranshiundu: fix: cache-bust the streak-stats card so it refreshes daily</code><br/>
+<code>imranshiundu: chore: remove current status section entirely</code>
 <!-- GITHUB-SIGNAL:END -->
 
 ---
@@ -48,9 +46,7 @@ imranshiundu: chore: remove current status section entirely
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=imranshiundu&layout=donut&theme=tokyonight&hide_border=true&langs_count=10&custom_title=Language%20Distribution" alt="Language Distribution" />
-
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=imranshiundu&layout=compact&theme=tokyonight&hide_border=true&langs_count=12&custom_title=All%20Languages" alt="All Languages" />
+<img src="../profile-3d-contrib/language-pulse.svg" width="100%" alt="Language mix by code size in public non-fork repositories" />
 
 </div>
 
@@ -120,7 +116,7 @@ imranshiundu: chore: remove current status section entirely
 
 <div align="center">
 
-<img src="profile-3d-contrib/profile-night-rainbow.svg" width="92%" alt="3D Contribution Graph" />
+<img src="../profile-3d-contrib/profile-night-rainbow.svg" width="92%" alt="3D Contribution Graph" />
 
 </div>
 
@@ -130,7 +126,7 @@ imranshiundu: chore: remove current status section entirely
 
 <img src="https://capsule-render.vercel.app/api?type=waving&section=footer&color=6D28D9,9F7AEA&height=100" width="100%" />
 
-<b>All stats are live · Powered by GitHub API + GitHub Actions · Updated daily</b>
+<b>Profile artwork and activity refresh every six hours via GitHub Actions.</b>
 
 <br /><br />
 

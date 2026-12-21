@@ -1,62 +1,57 @@
-name: Refresh README Blocks
+name: Refresh profile artwork
 
 on:
   schedule:
-    - cron: "0 6 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "README.md"
-      - "scripts/update-profile-readme.mjs"
-      - "data/projects.json"
-      - "docs/CODING_SYSTEM.md"
+      - "scripts/**"
+      - "package.json"
       - ".github/workflows/readme-refresh.yml"
+
+concurrency:
+  group: refresh-profile
+  cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
-      - name: Refresh README blocks
+      - run: npm test
+
+      - name: Refresh language mix, skyline and activity
         run: npm run readme:refresh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_USERNAME: imranshiundu
+          GITHUB_USERNAME: ${{ github.repository_owner }}
 
-      - name: Generate year wrapped card
-        run: node scripts/generate-wrapped.mjs
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_USERNAME: imranshiundu
-          WRAPPED_YEAR: ${{ vars.WRAPPED_YEAR || '2026' }}
-
-      - name: Commit updated profile files
+      - name: Publish changed data only
         run: |
+          git add docs/GITHUB_ACTIVITY.md profile-3d-contrib/{language-pulse,wrapped-current}.svg
+          if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          # Several scheduled workflows commit generated files to the same branch.
-          # Snapshot our output, rebuild on top of the latest main, then push.
-          SNAP=$(mktemp -d)
-          mkdir -p "$SNAP/profile-3d-contrib"
-          cp README.md docs/GITHUB_ACTIVITY.md "$SNAP/"
-          cp profile-3d-contrib/language-pulse.svg profile-3d-contrib/wrapped-*.svg "$SNAP/profile-3d-contrib/"
+          git commit -m "Refresh profile artwork and activity [skip ci]"
+          # Other workflows also publish to main. Keep their updates and never overwrite README.md.
           for attempt in 1 2 3; do
-            git fetch origin main
-            git reset --hard origin/main
-            cp "$SNAP/README.md" README.md
-            cp "$SNAP/GITHUB_ACTIVITY.md" docs/GITHUB_ACTIVITY.md
-            cp "$SNAP/profile-3d-contrib/"*.svg profile-3d-contrib/
-            git add README.md docs/GITHUB_ACTIVITY.md profile-3d-contrib/language-pulse.svg profile-3d-contrib/wrapped-*.svg
-            git diff --staged --quiet && break
-            git commit -m "chore: auto-refresh README blocks [skip ci]"
-            git push && break
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
             sleep 10
           done
+          exit 1

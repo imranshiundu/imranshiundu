@@ -1,25 +1,150 @@
-<svg width="720" height="168" viewBox="0 0 720 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Language activity generated from public repository language data">
-  <defs><linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#0d1117"/><stop offset="100%" stop-color="#161b22"/></linearGradient><style>
-      .la-title{font:600 14px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#f8fafc;letter-spacing:-.3px}
-      .la-sub{font:400 10px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#64748b;letter-spacing:.4px}
-      .la-name{font:500 11px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#cbd5e1}
-      .la-pct{font:500 11px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#64748b}
-    </style></defs>
-  <rect width="720" height="168" rx="18" fill="url(#bg)"/>
-  <rect x="1" y="1" width="718" height="166" rx="17" fill="none" stroke="#30363d"/>
-  <text class="la-title" x="28" y="40">Language activity</text>
-  <text class="la-sub" x="28" y="60">GITHUB PUBLIC REPOSITORY LANGUAGE BYTES</text>
-  <rect x="28" y="82" width="664" height="16" rx="8" fill="#30363d"/>
-  <rect x="28.00" y="82" width="415.14" height="16" rx="8" fill="#8b5cf6"><animate attributeName="opacity" values="0.78;1;0.78" dur="2.40s" repeatCount="indefinite"/></rect>
-  <rect x="443.14" y="82" width="137.43" height="16" rx="8" fill="#22c55e"><animate attributeName="opacity" values="0.78;1;0.78" dur="2.64s" repeatCount="indefinite"/></rect>
-  <rect x="580.57" y="82" width="46.56" height="16" rx="8" fill="#38bdf8"><animate attributeName="opacity" values="0.78;1;0.78" dur="2.88s" repeatCount="indefinite"/></rect>
-  <rect x="627.13" y="82" width="25.11" height="16" rx="8" fill="#f59e0b"><animate attributeName="opacity" values="0.78;1;0.78" dur="3.12s" repeatCount="indefinite"/></rect>
-  <rect x="652.24" y="82" width="20.60" height="16" rx="8" fill="#ef4444"><animate attributeName="opacity" values="0.78;1;0.78" dur="3.36s" repeatCount="indefinite"/></rect>
-  <rect x="672.84" y="82" width="19.16" height="16" rx="8" fill="#a855f7"><animate attributeName="opacity" values="0.78;1;0.78" dur="3.60s" repeatCount="indefinite"/></rect>
-  <g><circle cx="30" cy="116" r="3.5" fill="#8b5cf6"/><text class="la-name" x="40" y="120">TypeScript<tspan class="la-pct" dx="6">63%</tspan></text></g>
-  <g><circle cx="250" cy="116" r="3.5" fill="#22c55e"/><text class="la-name" x="260" y="120">Python<tspan class="la-pct" dx="6">21%</tspan></text></g>
-  <g><circle cx="470" cy="116" r="3.5" fill="#38bdf8"/><text class="la-name" x="480" y="120">Go<tspan class="la-pct" dx="6">7%</tspan></text></g>
-  <g><circle cx="30" cy="138" r="3.5" fill="#f59e0b"/><text class="la-name" x="40" y="142">Dart<tspan class="la-pct" dx="6">4%</tspan></text></g>
-  <g><circle cx="250" cy="138" r="3.5" fill="#ef4444"/><text class="la-name" x="260" y="142">C<tspan class="la-pct" dx="6">3%</tspan></text></g>
-  <g><circle cx="470" cy="138" r="3.5" fill="#a855f7"/><text class="la-name" x="480" y="142">Swift<tspan class="la-pct" dx="6">3%</tspan></text></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="364" viewBox="0 0 768 364" role="img" aria-labelledby="title data">
+  <title id="title">Glitch FM • Language mix</title>
+  <desc id="data">Bytes across public, non-fork repositories. TypeScript 54.0%, Python 17.9%, Go 6.0%, Dart 3.2%, C 2.7%, Swift 2.5%, Other 13.7%.</desc>
+  <style>
+    text{font:700 25px 'DejaVu Sans Mono',monospace;letter-spacing:-1px;fill:#fff8e7}
+    .percent{text-anchor:end}
+    @media(prefers-reduced-motion:no-preference){
+      .track{animation:spin 24s linear infinite}
+      .dj{animation:beat 1.42s ease-in-out infinite}
+      .lights rect{transform-origin:bottom;transform-box:fill-box;animation:meter .71s ease-in-out infinite alternate}
+      .lights rect:nth-child(2n){animation-delay:-.32s}
+      .lights rect:nth-child(3n){animation-delay:-.95s}
+      .lights rect:nth-child(5n){animation-delay:-.52s}
+      .pupils{animation:look 6s ease-in-out infinite}
+      .tune{animation:tune 2.84s ease-out infinite}
+      .second{animation-delay:-1.42s}
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes beat{0%,100%{transform:translateY(2px) rotate(-5deg)}25%,75%{transform:translateY(-5px)}50%{transform:translateY(2px) rotate(6deg)}}
+    @keyframes meter{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+    @keyframes look{0%,30%,80%,100%{transform:translateX(0)}38%,72%{transform:translateX(8px)}}
+    @keyframes tune{0%{opacity:0;transform:translateY(14px)}25%,76%{opacity:1}to{opacity:0;transform:translate(8px,-18px)}}
+  </style>
+  <g stroke="#191727" stroke-linejoin="round" stroke-width="5">
+    <rect x="2.5" y="2.5" width="763" height="359" rx="23" fill="#e78f30"/>
+    <rect x="2.5" y="2.5" width="763" height="351" rx="23" fill="#ffcb35"/>
+    <path d="M14 49V26Q14 14 27 14H111" fill="none" stroke="#fff4a0" stroke-linecap="round"/>
+
+    <!-- Disc and platter -->
+    <g transform="translate(178 178)">
+      <circle cy="5" r="157" fill="#191727"/>
+      <circle r="157" fill="#fff8e7"/>
+      <circle r="148" fill="#191727" stroke-dasharray="3 7"/>
+      <g fill="none" stroke="#47445d" stroke-width="1.8">
+        <circle r="141"/><circle r="136"/><circle r="99"/><circle r="93"/><circle r="87"/>
+      </g>
+      <g class="track" fill="none">
+        <circle r="138" stroke="#fff8e7" stroke-width="5" stroke-dasharray="34 4 9 390" opacity=".72"/>
+        <circle r="93" stroke="#fff8e7" stroke-width="9" stroke-dasharray="16 6 36 232" opacity=".24"/>
+        <circle r="117" pathLength="1" transform="rotate(-90.0000)" stroke="#55e6c4" stroke-width="24" stroke-dasharray="0.5397477 1"/>
+        <circle r="117" pathLength="1" transform="rotate(104.3092)" stroke="#ff824d" stroke-width="24" stroke-dasharray="0.1786844 1"/>
+        <circle r="117" pathLength="1" transform="rotate(168.6355)" stroke="#75bcff" stroke-width="24" stroke-dasharray="0.0605332 1"/>
+        <circle r="117" pathLength="1" transform="rotate(190.4275)" stroke="#ffca39" stroke-width="24" stroke-dasharray="0.0326475 1"/>
+        <circle r="117" pathLength="1" transform="rotate(202.1806)" stroke="#ff6593" stroke-width="24" stroke-dasharray="0.0267856 1"/>
+        <circle r="117" pathLength="1" transform="rotate(211.8234)" stroke="#bc97ff" stroke-width="24" stroke-dasharray="0.0249104 1"/>
+        <circle r="117" pathLength="1" transform="rotate(220.7911)" stroke="#fff8e7" stroke-width="24" stroke-dasharray="0.1366913 1"/>
+      </g>
+      <circle r="79" fill="#8cead9" stroke-width="4"/>
+      <path d="M-66-17l6 6 8-8-4 13 6 8-9-2-8 5 3-10ZM45 27l4 7 9 1-8 4-3 8-2-8-9-3 8-2Z" fill="#fff8e7" stroke="none"/>
+
+      <!-- Glitch, on headphones -->
+      <g class="dj" stroke-linecap="round" stroke-width="4.5">
+        <path d="M-30 24l-7 16-10-2M15 25l6 16 10-1" fill="none"/>
+        <path d="M-48 0Q-51-50-3-50Q46-50 47-5" fill="none" stroke-width="12"/>
+        <path d="M-45-11Q-40-46-3-46Q38-46 42-10" fill="none" stroke-width="3" stroke="#736e87"/>
+        <path d="M40 7Q40-28-2-28C-49-27-63 25-23 32Q40 44 40 7Z" fill="#ff5d89"/>
+        <path d="M-23 26Q-5 33 14 29" stroke="#e83b73" fill="none" stroke-width="6"/>
+        <path d="M8-24Q9-43 23-49M-14-26Q-17-43-31-48" fill="none"/>
+        <circle cx="-32" cy="-49" r="6" fill="#ffcb35"/>
+        <circle cx="24" cy="-50" r="6" fill="#ffcb35"/>
+        <rect x="-51" y="-12" width="17" height="32" rx="8" fill="#ff7942"/>
+        <rect x="31" y="-12" width="20" height="35" rx="9" fill="#ff7942"/>
+        <path d="M43-5v17" stroke="#ffe199" stroke-width="4"/>
+        <circle cx="-23" cy="-4" r="18" fill="#fff"/>
+        <circle cx="6" cy="-5" r="16" fill="#fff"/>
+        <path class="pupils" d="M-27-6v2M2-7v2" stroke-width="9"/>
+        <path d="M-13 19q6 7 14 0" fill="none"/>
+      </g>
+    </g>
+
+    <!-- Pivot, tonearm and stylus -->
+    <g stroke-linecap="round">
+      <circle cx="326" cy="54" r="26" fill="#191727"/>
+      <circle cx="326" cy="50" r="24" fill="#ff7745"/>
+      <path d="M326 50l12 108q2 20-9 37l-35 50" stroke-width="16" fill="none"/>
+      <path d="M326 50l12 108q2 20-9 37l-35 50" stroke-width="7" stroke="#fff8e7" fill="none"/>
+      <circle cx="326" cy="50" r="9" fill="#fff8e7"/>
+      <g transform="translate(300 236) rotate(35)">
+        <rect x="-11" y="-14" width="22" height="39" rx="4" fill="#ff7745"/>
+        <path d="M0-4v13" stroke-width="4"/>
+      </g>
+      <rect x="23" y="287" width="47" height="45" rx="11" fill="#191727"/>
+      <rect x="23" y="283" width="47" height="45" rx="11" fill="#ff7745"/>
+      <path d="M42 297v17l14-9Z" fill="#fff8e7" stroke-width="3"/>
+      <circle cx="306" cy="317" r="7" fill="#0eae9e" stroke-width="4"/>
+      <circle cx="333" cy="317" r="7" fill="#fff8e7" stroke-width="4"/>
+      <path d="M27 56l6-18 5 18 16 5-16 6-5 17-6-17-15-6Z" stroke-width="3.5" fill="#fff8e7"/>
+    </g>
+    <g fill="#191727" stroke="none">
+      <path class="tune" d="M70 32v18a7 6 0 1 0 4 5V40l10 3v-8Z"/>
+      <path class="tune second" d="M332 253v16a7 6 0 1 0 4 5v-13l11-3v9a7 6 0 1 0 4 5v-24Z"/>
+    </g>
+
+    <!-- Track list -->
+    <rect x="369" y="22" width="375" height="311" rx="17" fill="#ad6a2a"/>
+    <rect x="369" y="18" width="375" height="309" rx="17" fill="#22203a"/>
+  </g>
+  <g fill="#ffcb35" transform="rotate(0 392 63) translate(392 63) scale(0.02629 -0.02629)"><path transform="translate(0 0)" d="M614 0H105Q69 0 69 36V684Q69 720 105 720H260Q296 720 296 684V189H433V351Q433 387 469 387H614Q650 387 650 351V36Q650 0 614 0Z"/>
+    <path transform="translate(695 0)" d="M273 36Q273 0 237 0H90Q54 0 54 36V300Q54 330 63.5 369.0Q73 408 93 460L180 687Q191 720 231 720H500Q539 720 550 687L637 460Q657 408 666.5 369.0Q676 330 676 300V36Q676 0 640 0H489Q450 0 450 36V176H273ZM330 510 283 358H440L393 510Q386 527 374 527H349Q337 527 330 510Z"/>
+    <path transform="translate(1425 0)" d="M255 0H105Q69 0 69 36V684Q69 720 105 720H209Q245 720 268 693L462 471V684Q462 720 498 720H648Q684 720 684 684V36Q684 0 648 0H498Q462 0 462 36V159L291 366V36Q291 0 255 0Z"/>
+    <path transform="translate(2178 0)" d="M619 0H304Q178 0 118.0 50.0Q58 100 58 204V516Q58 620 118.0 670.0Q178 720 304 720H554Q590 720 590 684V563Q590 527 554 527H346Q285 527 285 477V238Q285 189 331 189H428V345Q428 381 464 381H619Q655 381 655 345V36Q655 0 619 0Z"/>
+    <path transform="translate(2886 0)" d="M682 189Q682 143 668.5 105.5Q655 68 620.5 41.0Q586 14 526.0 -0.5Q466 -15 373 -15Q280 -15 220.0 -0.5Q160 14 125.5 41.0Q91 68 77.5 105.5Q64 143 64 189V684Q64 720 100 720H257Q293 720 293 684V228Q293 208 308.0 194.5Q323 181 375 181Q428 181 443.0 194.5Q458 208 458 228V684Q458 720 494 720H646Q682 720 682 684Z"/>
+    <path transform="translate(3632 0)" d="M273 36Q273 0 237 0H90Q54 0 54 36V300Q54 330 63.5 369.0Q73 408 93 460L180 687Q191 720 231 720H500Q539 720 550 687L637 460Q657 408 666.5 369.0Q676 330 676 300V36Q676 0 640 0H489Q450 0 450 36V176H273ZM330 510 283 358H440L393 510Q386 527 374 527H349Q337 527 330 510Z"/>
+    <path transform="translate(4362 0)" d="M619 0H304Q178 0 118.0 50.0Q58 100 58 204V516Q58 620 118.0 670.0Q178 720 304 720H554Q590 720 590 684V563Q590 527 554 527H346Q285 527 285 477V238Q285 189 331 189H428V345Q428 381 464 381H619Q655 381 655 345V36Q655 0 619 0Z"/>
+    <path transform="translate(5070 0)" d="M569 0H105Q69 0 69 36V684Q69 720 105 720H569Q605 720 605 684V567Q605 531 569 531H293V454H488Q524 454 524 418V311Q524 275 488 275H293V189H569Q605 189 605 153V36Q605 0 569 0Z"/>
+    <path transform="translate(5949 0)" d="M254 0H105Q69 0 69 36V684Q69 720 105 720H266Q296 720 312 690L402 527Q407 518 410.5 514.0Q414 510 420 510H429Q435 510 438.5 514.0Q442 518 447 527L536 690Q552 720 582 720H744Q780 720 780 684V36Q780 0 744 0H590Q554 0 554 36V388L495 279Q478 247 442 247H402Q366 247 349 279L290 388V36Q290 0 254 0Z"/>
+    <path transform="translate(6798 0)" d="M89 0Q53 0 53 36V155Q53 191 89 191H188V527H89Q53 527 53 563V684Q53 720 89 720H515Q551 720 551 684V563Q551 527 515 527H418V191H515Q551 191 551 155V36Q551 0 515 0Z"/>
+    <path transform="translate(7403 0)" d="M284 36Q284 0 248 0H96Q60 0 60 36V143Q60 174 63.5 193.5Q67 213 75.0 229.5Q83 246 98 266L179 375L98 484Q83 505 74.5 521.0Q66 537 63.0 556.5Q60 576 60 607V684Q60 720 96 720H250Q286 720 286 684V615Q286 605 287.0 594.0Q288 583 295 573L339 510Q344 502 349.5 497.5Q355 493 363 493H375Q383 493 388.0 497.5Q393 502 399 510L444 573Q451 583 452.0 594.0Q453 605 453 615V684Q453 720 489 720H641Q677 720 677 684V607Q677 576 674.0 556.5Q671 537 662.5 521.0Q654 505 639 484L558 374L639 266Q655 246 663.0 229.5Q671 213 674.0 193.5Q677 174 677 143V36Q677 0 641 0H489Q453 0 453 36V135Q453 136 453 139Q453 148 452.0 157.5Q451 167 444 177L400 240Q394 249 389.0 253.0Q384 257 376 257H362Q354 257 349.0 253.0Q344 249 338 240L293 177Q286 167 285.0 157.5Q284 148 284 139Q284 136 284 135Z"/></g>
+  <g class="lights" fill="#8cead9">
+    <rect x="625" y="50" width="8" height="13" rx="2"/><rect x="637" y="36" width="8" height="27" rx="2"/>
+    <rect x="649" y="41" width="8" height="22" rx="2"/><rect x="661" y="31" width="8" height="32" rx="2"/>
+    <rect x="673" y="40" width="8" height="23" rx="2"/><rect x="685" y="35" width="8" height="28" rx="2"/>
+    <rect x="697" y="44" width="8" height="19" rx="2"/><rect x="709" y="51" width="8" height="12" rx="2"/>
+  </g>
+  <g transform="translate(392 103)">
+      <rect y="-18" width="17" height="17" rx="4" fill="#55e6c4"/>
+      <text x="31">TypeScript</text>
+      <text class="percent" x="325">54.0%</text>
+    </g>
+  <g transform="translate(392 136)">
+      <rect y="-18" width="17" height="17" rx="4" fill="#ff824d"/>
+      <text x="31">Python</text>
+      <text class="percent" x="325">17.9%</text>
+    </g>
+  <g transform="translate(392 169)">
+      <rect y="-18" width="17" height="17" rx="4" fill="#75bcff"/>
+      <text x="31">Go</text>
+      <text class="percent" x="325">6.0%</text>
+    </g>
+  <g transform="translate(392 202)">
+      <rect y="-18" width="17" height="17" rx="4" fill="#ffca39"/>
+      <text x="31">Dart</text>
+      <text class="percent" x="325">3.2%</text>
+    </g>
+  <g transform="translate(392 235)">
+      <rect y="-18" width="17" height="17" rx="4" fill="#ff6593"/>
+      <text x="31">C</text>
+      <text class="percent" x="325">2.7%</text>
+    </g>
+  <g transform="translate(392 268)">
+      <rect y="-18" width="17" height="17" rx="4" fill="#bc97ff"/>
+      <text x="31">Swift</text>
+      <text class="percent" x="325">2.5%</text>
+    </g>
+  <g transform="translate(392 301)">
+      <rect y="-18" width="17" height="17" rx="4" fill="#fff8e7"/>
+      <text x="31">Other</text>
+      <text class="percent" x="325">13.7%</text>
+    </g>
 </svg>

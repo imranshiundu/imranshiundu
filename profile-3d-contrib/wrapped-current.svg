@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="322" viewBox="0 0 768 322" role="img" aria-label="2026 on GitHub. 9,392 contributions across 308 active days. Longest streak of 148 days.">
+  <title>2026 on GitHub. 9,392 contributions across 308 active days. Longest streak of 148 days.</title><desc>Jan 353, Feb 89, Mar 148, Apr 534, May 2,722, Jun 267, Jul 943, Aug 1,009, Sep 772, Oct 1,088, Nov 794, Dec 673</desc>
+  <defs>
+    <style>
+      text{font:bold 19px monospace;text-anchor:middle}
+      .metric{font:bold 46px sans-serif;letter-spacing:-1px}
+      .amount{font-size:17px;fill:#fff8e7;paint-order:stroke;stroke:#201e37;stroke-width:4px;stroke-linejoin:round}
+      @media(prefers-reduced-motion:no-preference){
+        .tower{animation:rise .65s ease-out backwards}
+        .comet{animation:shoot 10s ease-in infinite}
+        .star{animation:shine 2s ease-in-out alternate infinite}
+      }
+      @keyframes rise{from{transform:translateY(6px)}}
+      @keyframes shoot{0%,68%{transform:translate(0,0);opacity:0}70%{opacity:1}79%,100%{transform:translate(-205px,68px);opacity:0}}
+      @keyframes shine{to{opacity:.35}}
+    </style>
+    <pattern id="sky" width="86" height="68" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="9" r="1.2" fill="#fff6d5" opacity=".38"/>
+      <circle cx="46" cy="49" r=".9" fill="#ffca32" opacity=".6"/>
+    </pattern>
+  </defs>
+  <rect width="768" height="322" rx="20" fill="#201e37"/>
+  <rect width="768" height="322" rx="20" fill="url(#sky)"/>
+  <g fill="#fff8e7">
+    <text x="143" y="57" class="metric" fill="#ffcc34">9,392</text>
+    <text x="143" y="84">2026 contributions</text>
+    <text x="385" y="57" class="metric" fill="#91ebd4">308</text>
+    <text x="385" y="84">active days</text>
+    <text x="614" y="57" class="metric" fill="#91ebd4">148d</text>
+    <text x="614" y="84">best streak</text>
+  </g>
+  <g class="comet" opacity="0" fill="#fff8e7">
+    <path d="M520 101l68-21-66 25Z"/><circle cx="520" cy="103" r="3"/>
+  </g>
+  <path transform="translate(44 22) scale(.94)" fill="#fcce46" stroke="#14152b" stroke-width="3" d="M693 123a37 37 0 1 0 25 52q-48 0-25-52Z"/>
+  <path class="star" fill="#ffce36" d="M716 118l4 12 13 4-13 5-4 14-4-14-12-5 12-4ZM66 138l4 11 10 4-10 3-4 10-4-10-12-3 12-4Z"/>
+  <path d="M0 276v-53h39v-15h17v20h21v-28h53v18h47v-13h29v-22h33v38h56v-23h37v-10h68v26h53v-25h33v-15h53v33h33v13h40v-17h61v28h65v-17h40v62Z" fill="#373857"/>
+  <g transform="translate(24 276)">
+      <g class="tower" style="animation-delay:0ms">
+        <rect x="0" y="-18" width="49" height="18" fill="#265571" stroke="#0a0a1e" stroke-width="3"/>
+<path transform="translate(0 -18)" stroke="#8cead9" stroke-width="4" d="M7 9h7m7 0h7m7 0h7"/>
+        <text class="amount" x="24" y="-27">353</text>
+      </g>
+      <text x="24" y="25" fill="#fff7de">Jan</text>
+    </g>
+<g transform="translate(84 276)">
+      <g class="tower" style="animation-delay:55ms">
+        <rect x="0" y="-4" width="49" height="4" fill="#126e79" stroke="#0a0a1e" stroke-width="3"/>
+
+        <text class="amount" x="24" y="-13">89</text>
+      </g>
+      <text x="24" y="25" fill="#fff7de">Feb</text>
+    </g>
+<g transform="translate(144 276)">
+      <g class="tower" style="animation-delay:110ms">
+        <rect x="0" y="-7" width="49" height="7" fill="#265571" stroke="#0a0a1e" stroke-width="3"/>
+
+        <text class="amount" x="24" y="-16">148</text>
+      </g>
+      <text x="24" y="25" fill="#fff7de">Mar</text>
+    </g>
+<g transform="translate(204 276)">
+      <g class="tower" style="animation-delay:165ms">
+        <rect x="0" y="-27" width="49" height="27" fill="#126e79" stroke="#0a0a1e" stroke-width="3"/>
+<path transform="translate(0 -27)" stroke="#8cead9" stroke-width="4" d="M7 9h7m7 0h7m7 0h7M7 19h7m7 0h7m7 0h7"/>
+        <text class="amount" x="24" y="-36">534</text>
+      </g>
+      <text x="24" y="25" fill="#fff7de">Apr</text>
+    </g>
+<g transform="translate(264 276)">
+      <g class="tower" style="animation-delay:220ms">
+        <rect x="0" y="-136" width="49" height="136" fill="#ff8049" stroke="#0a0a1e" stroke-width="3"/>
+<path transform="translate(0 -136)" stroke="#fff3b3" stroke-width="4" d="M7 9h7m7 0h7m7 0h7M7 19h7m7 0h7m7 0h7M7 29h7m7 0h7m7 0h7M7 39h7m7 0h7m7 0h7M7 49h7m7 0h7m7 0h7M7 59h7m7 0h7m7 0h7M7 69h7m7 0h7m7 0h7M7 79h7m7 0h7m7 0h7M7 89h7m7 0h7m7 0h7M7 99h7m7 0h7m7 0h7M7 109h7m7 0h7m7 0h7M7 119h7m7 0h7m7 0h7M7 129h7m7 0h7m7 0h7"/>
+        <text class="amount" x="24" y="-145">2,722</text>
+      </g>
+      <text x="24" y="25" fill="#ffcf39">May</text>
+    </g>
+<g transform="translate(324 276)">
+      <g class="tower" style="animation-delay:275ms">
+        <rect x="0" y="-13" width="49" height="13" fill="#126e79" stroke="#0a0a1e" stroke-width="3"/>
+
+        <text class="amount" x="24" y="-22">267</text>
+      </g>
+      <text x="24" y="25" fill="#fff7de">Jun</text>
+    </g>
+<g transform="translate(384 276)">
+      <g class="tower" style="animation-delay:330ms">
+        <rect x="0" y="-47" width="49" height="47" fill="#265571" stroke="#0a0a1e" stroke-width="3"/>
+<path transform="translate(0 -47)" stroke="#8cead9" stroke-width="4" d="M7 9h7m7 0h7m7 0h7M7 19h7m7 0h7m7 0h7M7 29h7m7 0h7m7 0h7M7 39h7m7 0h7m7 0h7"/>
+        <text class="amount" x="24" y="-56">943</text>
+      </g>
+      <text x="24" y="25" fill="#fff7de">Jul</text>
+    </g>
+<g transform="translate(444 276)">
+      <g class="tower" style="animation-delay:385ms">
+        <rect x="0" y="-50" width="49" height="50" fill="#126e79" stroke="#0a0a1e" stroke-width="3"/>
+<path transform="translate(0 -50)" stroke="#8cead9" stroke-width="4" d="M7 9h7m7 0h7m7 0h7M7 19h7m7 0h7m7 0h7M7 29h7m7 0h7m7 0h7M7 39h7m7 0h7m7 0h7"/>
+        <text class="amount" x="24" y="-59">1,009</text>
+      </g>
+      <text x="24" y="25" fill="#fff7de">Aug</text>
+    </g>
+<g transform="translate(504 276)">
+      <g class="tower" style="animation-delay:440ms">
+        <rect x="0" y="-39" width="49" height="39" fill="#265571" stroke="#0a0a1e" stroke-width="3"/>
+<path transform="translate(0 -39)" stroke="#8cead9" stroke-width="4" d="M7 9h7m7 0h7m7 0h7M7 19h7m7 0h7m7 0h7M7 29h7m7 0h7m7 0h7"/>
+        <text class="amount" x="24" y="-48">772</text>
+      </g>
+      <text x="24" y="25" fill="#fff7de">Sep</text>
+    </g>
+<g transform="translate(564 276)">
+      <g class="tower" style="animation-delay:495ms">
+        <rect x="0" y="-54" width="49" height="54" fill="#126e79" stroke="#0a0a1e" stroke-width="3"/>
+<path transform="translate(0 -54)" stroke="#8cead9" stroke-width="4" d="M7 9h7m7 0h7m7 0h7M7 19h7m7 0h7m7 0h7M7 29h7m7 0h7m7 0h7M7 39h7m7 0h7m7 0h7"/>
+        <text class="amount" x="24" y="-63">1,088</text>
+      </g>
+      <text x="24" y="25" fill="#fff7de">Oct</text>
+    </g>
+<g transform="translate(624 276)">
+      <g class="tower" style="animation-delay:550ms">
+        <rect x="0" y="-40" width="49" height="40" fill="#265571" stroke="#0a0a1e" stroke-width="3"/>
+<path transform="translate(0 -40)" stroke="#8cead9" stroke-width="4" d="M7 9h7m7 0h7m7 0h7M7 19h7m7 0h7m7 0h7M7 29h7m7 0h7m7 0h7"/>
+        <text class="amount" x="24" y="-49">794</text>
+      </g>
+      <text x="24" y="25" fill="#fff7de">Nov</text>
+    </g>
+<g transform="translate(684 276)">
+      <g class="tower" style="animation-delay:605ms">
+        <rect x="0" y="-34" width="49" height="34" fill="#126e79" stroke="#0a0a1e" stroke-width="3"/>
+<path transform="translate(0 -34)" stroke="#8cead9" stroke-width="4" d="M7 9h7m7 0h7m7 0h7M7 19h7m7 0h7m7 0h7"/>
+        <text class="amount" x="24" y="-43">673</text>
+      </g>
+      <text x="24" y="25" fill="#fff7de">Dec</text>
+    </g>
+</svg>

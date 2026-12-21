@@ -21,7 +21,26 @@ export function mix({sizes, total}) {
   return rows;
 }
 
-export function renderMix(data) {
+function speaker(x) {
+  return `<g transform="translate(${x} 122)" fill="#191727">
+    <circle cy="-69" r="16" fill="#fff8e7"/>
+    <circle cy="-69" r="7"/>
+    <circle r="37" fill="#47445d"/>
+    <circle r="27" stroke="#191727" stroke-width="4"/>
+    <circle r="14" fill="#ff7745"/>
+    <path d="M-23 62h46m-46 12h46m-46 12h46" stroke-linecap="round"/>
+  </g>`;
+}
+
+const portable = deck
+  .replace('width="768" height="364" viewBox="0 0 768 364"', 'width="420" height="568" viewBox="0 0 420 568"')
+  .replace('width="763" height="359"', 'width="415" height="563"')
+  .replace('width="763" height="351"', 'width="415" height="555"')
+  .replace('<!-- SPEAKERS -->', speaker(54) + speaker(366))
+  .replace('id="deck"', 'id="deck" transform="translate(93 3) scale(.66)"')
+  .replace('id="list"', 'id="list" transform="translate(-346 216)"');
+
+export function renderMix(data, mobile = false) {
   const rows = mix(data);
   const desc = [], arcs = [], labels = [];
   let pos = 0;
@@ -40,7 +59,7 @@ export function renderMix(data) {
       <text class="percent" x="325">${pct}</text>
     </g>`);
   }
-  return deck
+  return (mobile ? portable : deck)
     .replace("<!-- DATA -->", () => `Bytes across public, non-fork repositories. ${desc.join(", ")}.`)
     .replace("<!-- TRACKS -->", () => arcs.join("\n        "))
     .replace("<!-- LABELS -->", () => labels.join("\n  "));

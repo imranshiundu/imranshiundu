@@ -40,6 +40,8 @@ const updated = updateActivity(activity, profile, repos, await recentCommits(rep
 await Promise.all([
   fs.writeFile(chart("language-pulse"), mix),
   fs.writeFile(chart("wrapped-current"), skyline),
+  fs.writeFile(chart("language-pulse-mobile"), renderMix(languages, true)),
+  fs.writeFile(chart("wrapped-current-mobile"), renderSkyline(stats, true)),
   fs.writeFile(activityPath, updated)
 ]);
 console.log(`${today} • ${stats.total} contributions • ${repos.length} original public repos • ${languages.sizes.size} languages`);

@@ -43,7 +43,7 @@ jobs:
 
       - name: Publish changed data only
         run: |
-          git add docs/GITHUB_ACTIVITY.md profile-3d-contrib/{language-pulse,wrapped-current}.svg
+          git add docs/GITHUB_ACTIVITY.md profile-3d-contrib/{language-pulse,wrapped-current}{,-mobile}.svg
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

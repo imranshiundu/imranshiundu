@@ -58,3 +58,15 @@ test("leap day and consecutive activity across months count exactly once", () =>
   assert.equal(stats.total, 8);
   assert.throws(() => summarizeCalendar(days.slice(1), "2028-03-01"), /Missing or invalid/);
 });
+
+test("phone artwork presents the same data as desktop", () => {
+  const stats = summarizeCalendar([day("2029-01-01", 14)], "2029-01-01");
+  const langs = getLanguages([repo({Python: 40, TypeScript: 80})]);
+  for (const [render, input] of [[renderMix, langs], [renderSkyline, stats]]) {
+    const desktop = render(input);
+    const mobile = render(input, true);
+    const labels = svg => svg.match(/<text [^>]+>[^<]+/g).map(t => t.split(">")[1]);
+    assert.deepEqual(labels(mobile), labels(desktop));
+    assert.notEqual(mobile.match(/viewBox="[^"]+"/)[0], desktop.match(/viewBox="[^"]+"/)[0]);
+  }
+});

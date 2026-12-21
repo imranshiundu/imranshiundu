@@ -26,7 +26,8 @@
     <rect x="2.5" y="2.5" width="763" height="351" rx="23" fill="#ffcb35"/>
     <path d="M14 49V26Q14 14 27 14H111" fill="none" stroke="#fff4a0" stroke-linecap="round"/>
 
-    <!-- Disc and platter -->
+    <!-- SPEAKERS -->
+    <g id="deck">
     <g transform="translate(178 178)">
       <circle cy="5" r="157" fill="#191727"/>
       <circle r="157" fill="#fff8e7"/>
@@ -91,7 +92,10 @@
       <path class="tune second" d="M332 253v16a7 6 0 1 0 4 5v-13l11-3v9a7 6 0 1 0 4 5v-24Z"/>
     </g>
 
-    <!-- Track list -->
+    </g>
+  </g>
+  <g id="list">
+  <g stroke="#191727" stroke-width="5">
     <rect x="369" y="22" width="375" height="311" rx="17" fill="#ad6a2a"/>
     <rect x="369" y="18" width="375" height="309" rx="17" fill="#22203a"/>
   </g>
@@ -147,4 +151,5 @@
       <text x="31">Other</text>
       <text class="percent" x="325">13.7%</text>
     </g>
+  </g>
 </svg>

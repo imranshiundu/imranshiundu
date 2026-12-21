@@ -22,10 +22,10 @@
 </table>
 
 <strong>Recent public commits</strong><br/>
+<code>imranshiundu: Spin the language mix on vinyl and refresh the visual profile from GitHub every six hours</code><br/>
 <code>imranshiundu: Give my profile a Nairobi skyline, interactive payment puzzle and animated pilot</code><br/>
 <code>imranshiundu: design: unify card typography and layout (Inter scale, clearer hierarchy)</code><br/>
-<code>imranshiundu: fix: cache-bust the streak-stats card so it refreshes daily</code><br/>
-<code>imranshiundu: chore: remove current status section entirely</code>
+<code>imranshiundu: fix: cache-bust the streak-stats card so it refreshes daily</code>
 <!-- GITHUB-SIGNAL:END -->
 
 ---

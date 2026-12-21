@@ -104,103 +104,60 @@ function castPersona({ stats, counts, langs }) {
   return ["Wildcard", "The year in code starts here."];
 }
 
-function stat(x, label, value) {
-  return `<g>
-    <text class="label" x="${x}" y="190">${escapeXml(label)}</text>
-    <text class="stat-value" x="${x}" y="218">${escapeXml(value)}</text>
-  </g>`;
-}
-
-function monthBars(monthly) {
-  const max = Math.max(...monthly, 1);
-  const names = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
-  const baseY = 344, maxH = 38, width = 42, gap = 12;
-  return monthly.map((value, i) => {
-    const h = Math.max(Math.round((value / max) * maxH), 3);
-    const x = 36 + i * (width + gap);
-    const hot = value === max;
-    return `<g>
-      <rect x="${x}" y="${baseY - h}" width="${width}" height="${h}" rx="3" fill="${hot ? "#a855f7" : "#475569"}" opacity="${hot ? 1 : 0.8}"/>
-      <text class="month" x="${x + width / 2}" y="${baseY + 16}" text-anchor="middle">${names[i]}</text>
-    </g>`;
-  }).join("\n  ");
-}
-
-function noteLines(text) {
-  const words = text.split(" ");
-  const lines = [];
-  let current = "";
-  for (const word of words) {
-    if ((current + " " + word).trim().length > 46 && current) {
-      lines.push(current);
-      current = word;
-    } else {
-      current = `${current} ${word}`.trim();
-    }
-  }
-  if (current) lines.push(current);
-  return lines.slice(0, 2);
-}
-
 function render({ stats, counts, langs, topRepo, persona }) {
-  const [archetype, roleNote] = persona;
-  const note = noteLines(roleNote);
-  const values = [
-    ["Pull requests", fmt(counts.prs)],
-    ["Longest streak", `${stats.maxStreak} days`],
-    ["Busiest month", stats.busiestMonth],
-    ["Top language", langs[0]?.name || "N/A"]
-  ];
-  const detail = [
-    `Best day ${fmt(stats.maxDay)}`,
-    `Busiest ${stats.busiestDay}`,
-    `Top repo ${topRepo ? topRepo.name : "N/A"}`,
-    `Reviews ${fmt(counts.reviews)}`
-  ].join("  ·  ");
-
-  return `<svg width="720" height="388" viewBox="0 0 720 388" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeXml(username)}'s ${year} year wrapped: ${fmt(stats.total)} contributions, ${stats.maxStreak}-day streak, ${escapeXml(archetype)} archetype.">
+  const peak = Math.max(...stats.monthly);
+  const skyline = stats.monthly.map((n, i) => {
+    const h = Math.max(4, Math.round(n / peak * 136));
+    const color = n === peak ? "#ff8049" : i % 2 ? "#126e79" : "#265571";
+    const windows = Array.from({length: Math.max(0, Math.floor((h-6)/10))},
+      (_,row) => `M7 ${9 + row * 10}h7m7 0h7m7 0h7`).join("");
+    const month = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[i];
+    return `<g transform="translate(${24+i*60} 276)">
+      <g class="tower" style="animation-delay:${i*55}ms">
+        <rect x="0" y="-${h}" width="49" height="${h}" fill="${color}" stroke="#0a0a1e" stroke-width="3"/>
+${windows ? `<path transform="translate(0 -${h})" stroke="${n===peak ? "#fff3b3" : "#8cead9"}" stroke-width="4" d="${windows}"/>` : ""}
+        <text class="amount" x="24" y="-${h+9}">${fmt(n)}</text>
+      </g>
+      <text x="24" y="25" fill="${n===peak ? "#ffcf39" : "#fff7de"}">${month}</text>
+    </g>`;
+  }).join("\n");
+  const label = `${year} on GitHub. ${fmt(stats.total)} contributions across ${stats.activeDays} active days. Longest streak of ${stats.maxStreak} days.`;
+  const more = [`Most active month: ${stats.busiestMonth}`, `Pull requests: ${counts.prs}`,
+    `Top language: ${langs[0]?.name ?? "unavailable"}`, topRepo?.name, persona[0]].filter(Boolean).join(". ");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="768" height="322" viewBox="0 0 768 322" role="img" aria-label="${label}">
+  <title>${label}</title><desc>${escapeXml(more)}</desc>
   <defs>
-    <linearGradient id="wbg" x1="0" y1="0" x2="0.8" y2="1">
-      <stop offset="0%" stop-color="#0d1117"/>
-      <stop offset="100%" stop-color="#141824"/>
-    </linearGradient>
     <style>
-      .eyebrow{font:600 10px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#64748b;letter-spacing:1.6px}
-      .handle{font:500 10px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#64748b}
-      .display{font:700 46px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#f8fafc;letter-spacing:-1.5px}
-      .hero-sub{font:400 13px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#94a3b8}
-      .archetype{font:600 19px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#e2e8f0;letter-spacing:-.3px}
-      .note{font:400 11px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#94a3b8}
-      .label{font:600 9px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#64748b;letter-spacing:1.4px}
-      .stat-value{font:600 18px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#e2e8f0;letter-spacing:-.3px}
-      .detail{font:400 11px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#64748b}
-      .month{font:600 9px Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;fill:#64748b}
+      text{font:bold 17px monospace;text-anchor:middle}
+      .metric{font:bold 44px sans-serif;letter-spacing:-1px}
+      .amount{font-size:15px;fill:#e7dfed}
+      @media(prefers-reduced-motion:no-preference){
+        .tower{animation:rise .65s ease-out backwards}
+        .star{animation:shine 2s ease-in-out alternate infinite}
+      }
+      @keyframes rise{from{transform:translateY(5px);opacity:.88}}
+      @keyframes shine{to{opacity:.35}}
     </style>
+    <pattern id="sky" width="86" height="68" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="9" r="1.2" fill="#fff6d5" opacity=".38"/>
+      <circle cx="46" cy="49" r=".9" fill="#ffca32" opacity=".6"/>
+    </pattern>
   </defs>
-
-  <rect width="720" height="388" rx="20" fill="url(#wbg)"/>
-  <rect x="1" y="1" width="718" height="386" rx="19" fill="none" stroke="#30363d"/>
-
-  <circle cx="40" cy="40" r="3" fill="#a855f7"/>
-  <text class="eyebrow" x="54" y="44">YEAR WRAPPED · ${year}</text>
-  <text class="handle" x="684" y="44" text-anchor="end">@${escapeXml(username)}</text>
-
-  <text class="display" x="36" y="113">${fmt(stats.total)}</text>
-  <text class="hero-sub" x="36" y="139">contributions in ${year} · ${stats.activeDays} active days</text>
-
-  <rect x="410" y="68" width="2" height="72" rx="1" fill="#a855f7" opacity=".8"/>
-  <text class="label" x="426" y="80">ARCHETYPE</text>
-  <text class="archetype" x="426" y="106">${escapeXml(archetype)}</text>
-  ${note.map((line, i) => `<text class="note" x="426" y="${124 + i * 16}">${escapeXml(line)}</text>`).join("\n  ")}
-
-  <line x1="36" y1="162" x2="684" y2="162" stroke="#30363d"/>
-  ${values.map(([label, value], i) => stat(36 + i * 162, label, value)).join("\n  ")}
-  <text class="detail" x="36" y="250">${escapeXml(detail)}</text>
-
-  <text class="label" x="36" y="292">MONTHLY RHYTHM</text>
-  ${monthBars(stats.monthly)}
-</svg>
-`;
+  <rect width="768" height="322" rx="20" fill="#201e37"/>
+  <rect width="768" height="322" rx="20" fill="url(#sky)"/>
+  <g fill="#fff8e7">
+    <text x="148" y="57" class="metric" fill="#ffcc34">${fmt(stats.total)}</text>
+    <text x="148" y="84">${year} contributions</text>
+    <text x="385" y="57" class="metric" fill="#91ebd4">${stats.activeDays}</text>
+    <text x="385" y="84">active days</text>
+    <text x="614" y="57" class="metric" fill="#91ebd4">${stats.maxStreak}d</text>
+    <text x="614" y="84">best streak</text>
+  </g>
+  <path fill="#fcce46" stroke="#14152b" stroke-width="3" d="M693 123a37 37 0 1 0 25 52q-48 0-25-52Z"/>
+  <path class="star" fill="#ffce36" d="M716 118l4 12 13 4-13 5-4 14-4-14-12-5 12-4ZM66 138l4 11 10 4-10 3-4 10-4-10-12-3 12-4Z"/>
+  <path d="M0 276v-53h39v-15h17v20h21v-28h53v18h47v-13h29v-22h33v38h56v-23h37v-10h68v26h53v-25h33v-15h53v33h33v13h40v-17h61v28h65v-17h40v62Z" fill="#434466"/>
+  ${skyline}
+</svg>\n`;
 }
 
 async function main() {

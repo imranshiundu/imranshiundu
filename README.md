@@ -1,23 +1,68 @@
-<img src="./profile-3d-contrib/intro-banner.svg" width="100%" alt="Hi, I'm Imran. I build useful software systems." />
+<a href="https://www.imranisdev.top/"><img src="./art/takeoff.svg" width="100%" alt="Imran Shiundu, full-stack engineer. The pilot and Pixel fly over Nairobi." /></a>
 
-<a href="https://imranisdev.top"><img src="./profile-3d-contrib/link-strip.svg" width="100%" alt="Website, LinkedIn, GitHub, and Email links" /></a>
+<p align="center">
+  <a href="https://www.imranisdev.top/#work"><img width="31%" src="./art/work.svg" alt="Portfolio" /></a>
+  <a href="https://www.imranisdev.top/cv"><img width="31%" src="./art/cv.svg" alt="Read my CV" /></a>
+  <a href="https://www.imranisdev.top/card"><img width="31%" src="./art/hello.svg" alt="Contact card" /></a>
+</p>
 
-## Skills
+I’m **Imran**, founder and lead engineer at [TapTap Africa](https://www.imranisdev.top/projects/taptap). I build the software behind wristband payments at events and schools, from the first M-Pesa top-up to the last vendor payout.
 
-<img src="./profile-3d-contrib/skills-flow.svg" width="100%" alt="Animated skills flow" />
+I started with HTML games and YouTube tutorials in 2019. [Play Bug Hop, a nod to those early games ↗](https://www.imranisdev.top/?year=2019#grind)
 
-## 2026 Wrapped
+### Can you spot the bug?
 
-<img src="./profile-3d-contrib/wrapped-2026.svg" width="100%" alt="Imran's 2026 year wrapped: contributions, streaks, top languages, and archetype" />
+<img src="./art/glitch.svg" align="right" width="19%" alt="Glitch, the little pink bug" />
 
-## Language activity
+A customer starts with **KSh 0**. They top up **KSh 500** once. My server gets two M-Pesa confirmations with the same transaction ID.
 
-<img src="./profile-3d-contrib/language-pulse.svg" width="100%" alt="Language activity generated from public repository language data" />
+**What should the balance be?** Pick an answer.
 
-## Contribution graph
+<details>
+<summary><b>KSh 1,000</b></summary>
 
-<!-- STREAK-CARD:START -->
-<img src="https://streak-stats.demolab.com?user=imranshiundu&theme=dark&background=0D1117&ring=B794F4&fire=9F7AEA&currStreakLabel=E9D5FF&sideLabels=ffffff&currStreakNum=ffffff&sideNums=ffffff&dates=8B5CF6&refresh=1797766186133" width="100%" alt="Contribution Graph" />
-<!-- STREAK-CARD:END -->
+Glitch got you. That counts the messages. The customer only paid once. What would happen if the provider retried ten times?
 
-<img src="./profile-3d-contrib/build-map.svg" width="100%" alt="What I build" />
+</details>
+
+<details>
+<summary><b>KSh 500</b></summary>
+
+You caught Glitch! I’d record the transaction ID and the credit together, with a uniqueness constraint on the provider and transaction ID. Then I’d test two confirmations arriving at exactly the same time.
+
+[Follow a wristband payment through TapTap →](https://www.imranisdev.top/projects/taptap)
+
+</details>
+
+### From checkout to delivery
+
+- **[Inside Nairobi Tours](https://insidenairobitours.com)** · I co-founded the business and built its booking platform. We took over **$10,000** in safari bookings in year one with zero chargebacks.
+- **[Rush Burgers](https://rushburgers.co.ke)** · I connected online orders to a kitchen dashboard, a live order tracker and a rider app for a burger shop in Kilimani.
+
+<details>
+<summary><b>Open my toolbox</b></summary>
+
+I build interfaces with TypeScript, React and Next.js. For payment APIs I work with Node.js, PostgreSQL and M-Pesa Daraja. The physical side includes NFC wristbands, QR readers and ESP32 boards.
+
+I give coding agents small tasks, then review the diff and test the failure cases myself. That duplicate top-up is the sort of bug I look for.
+
+[See the tools in context](https://www.imranisdev.top/#belt) · [What I’m working on](https://www.imranisdev.top/now)
+
+</details>
+
+### My 2026 skyline
+
+<a href="https://www.imranisdev.top/stats"><img src="./profile-3d-contrib/wrapped-2026.svg" width="100%" alt="My 2026 GitHub contributions by month, active days and longest streak. Open my interactive skyline." /></a>
+
+[Explore the last 365 days](https://www.imranisdev.top/stats) · [Browse my activity since 2019](https://www.imranisdev.top/?year=2019#grind)
+
+<details>
+<summary><b>See my language mix and recent public commits</b></summary>
+
+<img src="./profile-3d-contrib/language-pulse.svg" width="100%" alt="Language mix across my public repositories" />
+
+[Read the activity log](./docs/GITHUB_ACTIVITY.md)
+
+</details>
+
+[hello@imranisdev.top](mailto:hello@imranisdev.top) · [LinkedIn](https://www.linkedin.com/in/imranshiundu) · [Book a call](https://calendly.com/imranshiundu/30min)

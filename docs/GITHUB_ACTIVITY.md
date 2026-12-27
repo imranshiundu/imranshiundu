@@ -22,10 +22,10 @@
 </table>
 
 <strong>Recent public commits</strong><br/>
-<code>imranshiundu: Give phones a portable record player and two rows of monthly towers</code><br/>
-<code>imranshiundu: Spin the language mix on vinyl and refresh the visual profile from GitHub every six hours</code><br/>
-<code>imranshiundu: Give my profile a Nairobi skyline, interactive payment puzzle and animated pilot</code><br/>
-<code>imranshiundu: design: unify card typography and layout (Inter scale, clearer hierarchy)</code>
+<code>imranshiundu: Show five project previews, brand kits and eight public skills and tools</code><br/>
+<code>MONOLOG: Show the signature and make the kit easier to find in the studio section</code><br/>
+<code>MONOLOG: Publish the Monolog brand kit and verify its studio assets</code><br/>
+<code>MONOLOG: Publish the live Nairobi design portfolio and Cloudflare configuration</code>
 <!-- GITHUB-SIGNAL:END -->
 
 ---

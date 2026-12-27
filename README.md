@@ -1,22 +1,26 @@
 <a href="https://www.imranisdev.top/"><img src="./art/takeoff.svg" width="100%" alt="Imran Shiundu, full-stack engineer. The pilot and Pixel fly over Nairobi." /></a>
 
 <p align="center">
-  <a href="https://www.imranisdev.top/#work"><img width="31%" src="./art/work.svg" alt="Portfolio" /></a>
+  <a href="https://www.imranisdev.top/#studio"><img width="31%" src="./art/work.svg" alt="Portfolio" /></a>
   <a href="https://www.imranisdev.top/cv"><img width="31%" src="./art/cv.svg" alt="Read my CV" /></a>
   <a href="https://www.imranisdev.top/card"><img width="31%" src="./art/hello.svg" alt="Contact card" /></a>
 </p>
 
-### [Brand studio](https://www.imranisdev.top/#studio)
+### [Backend](https://www.imranisdev.top/#backend)
+
+I build payment APIs at [TapTap Africa](https://www.imranisdev.top/projects/taptap). [Try my callback demo](https://www.imranisdev.top/#backend) to see how the server handles a retry, a conflicting amount and two separate top-ups. [Inspect the API contract](https://www.imranisdev.top/api/demo/payments).
+
+### [Studio](https://www.imranisdev.top/#studio)
 
 <p align="center">
-  <a href="https://olaife.imranisdev.top/"><img width="19%" src="./art/olaife.jpg" alt="Olaife travel and concierge site" /></a>
+  <a href="https://olaife.imranisdev.top/"><img width="19%" src="./art/olaife.jpg" alt="Olaife Private travel and concierge site" /></a>
   <a href="https://finaki.co.ke/"><img width="19%" src="./art/finaki.jpg" alt="FINAKI design studio" /></a>
   <a href="https://monolog.imranisdev.top/"><img width="19%" src="./art/monolog.jpg" alt="Monolog art direction concept" /></a>
   <a href="https://blackcess.imranisdev.top/"><img width="19%" src="./art/blackcess.jpg" alt="BLACKCESS streetwear" /></a>
   <a href="https://imrashi.imranisdev.top/"><img width="19%" src="./art/imrashi.jpg" alt="Imrashi identity" /></a>
 </p>
 
-Pick a screenshot to try the site, or open a brand kit for [Olaife](https://olaife.imranisdev.top/studio), [FINAKI](https://finaki.co.ke/studio), [Monolog](https://monolog.imranisdev.top/studio), [BLACKCESS](https://blackcess.imranisdev.top/studio) or [Imrashi](https://imrashi.imranisdev.top/brand).
+Pick a screenshot to try the site, or open a brand kit for [Olaife Private](https://olaife.imranisdev.top/studio), [FINAKI](https://finaki.co.ke/studio), [Monolog](https://monolog.imranisdev.top/studio), [BLACKCESS](https://blackcess.imranisdev.top/studio) or [Imrashi](https://imrashi.imranisdev.top/brand).
 
 ### [AI skills and open source](https://www.imranisdev.top/#open-source)
 

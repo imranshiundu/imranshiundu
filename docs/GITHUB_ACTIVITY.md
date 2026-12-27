@@ -22,10 +22,10 @@
 </table>
 
 <strong>Recent public commits</strong><br/>
+<code>imranshiundu: Restore the original Olaife travel site preview</code><br/>
 <code>imranshiundu: Show five project previews, brand kits and eight public skills and tools</code><br/>
 <code>MONOLOG: Show the signature and make the kit easier to find in the studio section</code><br/>
-<code>MONOLOG: Publish the Monolog brand kit and verify its studio assets</code><br/>
-<code>MONOLOG: Publish the live Nairobi design portfolio and Cloudflare configuration</code>
+<code>MONOLOG: Publish the Monolog brand kit and verify its studio assets</code>
 <!-- GITHUB-SIGNAL:END -->
 
 ---

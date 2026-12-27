@@ -9,7 +9,7 @@
 ### [Brand studio](https://www.imranisdev.top/#studio)
 
 <p align="center">
-  <a href="https://olaife.imranisdev.top/"><img width="19%" src="./art/olaife.jpg" alt="Olaife trip planner" /></a>
+  <a href="https://olaife.imranisdev.top/"><img width="19%" src="./art/olaife.jpg" alt="Olaife travel and concierge site" /></a>
   <a href="https://finaki.co.ke/"><img width="19%" src="./art/finaki.jpg" alt="FINAKI design studio" /></a>
   <a href="https://monolog.imranisdev.top/"><img width="19%" src="./art/monolog.jpg" alt="Monolog art direction concept" /></a>
   <a href="https://blackcess.imranisdev.top/"><img width="19%" src="./art/blackcess.jpg" alt="BLACKCESS streetwear" /></a>

@@ -22,10 +22,10 @@
 </table>
 
 <strong>Recent public commits</strong><br/>
+<code>imranshiundu: Keep the Studio gallery to published work</code><br/>
 <code>imranshiundu: Feature the delivery planner and refreshed Olaife preview</code><br/>
 <code>MONOLOG: Keep brand kit links in the footer and out of menus</code><br/>
-<code>imranshiundu: Link Studio, the new Olaife Private edition and the backend API demo</code><br/>
-<code>imranshiundu: Restore the original Olaife travel site preview</code>
+<code>imranshiundu: Link Studio, the new Olaife Private edition and the backend API demo</code>
 <!-- GITHUB-SIGNAL:END -->
 
 ---

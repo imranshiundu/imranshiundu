@@ -22,10 +22,10 @@
 </table>
 
 <strong>Recent public commits</strong><br/>
+<code>imranshiundu: Center the profile on the four Studio projects and fold the activity charts</code><br/>
 <code>imranshiundu: Keep the Studio gallery to published work</code><br/>
 <code>imranshiundu: Feature the delivery planner and refreshed Olaife preview</code><br/>
-<code>MONOLOG: Keep brand kit links in the footer and out of menus</code><br/>
-<code>imranshiundu: Link Studio, the new Olaife Private edition and the backend API demo</code>
+<code>MONOLOG: Keep brand kit links in the footer and out of menus</code>
 <!-- GITHUB-SIGNAL:END -->
 
 ---

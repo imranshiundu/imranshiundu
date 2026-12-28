@@ -13,14 +13,13 @@
 ### [Studio](https://www.imranisdev.top/#studio)
 
 <p align="center">
-  <a href="https://olaife.imranisdev.top/"><img width="19%" src="./art/olaife.jpg" alt="Olaife Private travel and concierge site" /></a>
-  <a href="https://finaki.co.ke/"><img width="19%" src="./art/finaki.jpg" alt="FINAKI design studio" /></a>
-  <a href="https://monolog.imranisdev.top/"><img width="19%" src="./art/monolog.jpg" alt="Monolog art direction concept" /></a>
-  <a href="https://blackcess.imranisdev.top/"><img width="19%" src="./art/blackcess.jpg" alt="BLACKCESS streetwear" /></a>
-  <a href="https://imrashi.imranisdev.top/"><img width="19%" src="./art/imrashi.jpg" alt="Imrashi identity" /></a>
+  <a href="https://finaki.co.ke/"><img width="24%" src="./art/finaki.jpg" alt="FINAKI design studio" /></a>
+  <a href="https://monolog.imranisdev.top/"><img width="24%" src="./art/monolog.jpg" alt="Monolog art direction concept" /></a>
+  <a href="https://blackcess.imranisdev.top/"><img width="24%" src="./art/blackcess.jpg" alt="BLACKCESS streetwear" /></a>
+  <a href="https://imrashi.imranisdev.top/"><img width="24%" src="./art/imrashi.jpg" alt="Imrashi identity" /></a>
 </p>
 
-Pick a screenshot to try the site, or open a brand kit for [Olaife Private](https://olaife.imranisdev.top/studio), [FINAKI](https://finaki.co.ke/studio), [Monolog](https://monolog.imranisdev.top/studio), [BLACKCESS](https://blackcess.imranisdev.top/studio) or [Imrashi](https://imrashi.imranisdev.top/brand).
+Pick a screenshot to try the site, or open a brand kit for [FINAKI](https://finaki.co.ke/studio), [Monolog](https://monolog.imranisdev.top/studio), [BLACKCESS](https://blackcess.imranisdev.top/studio) or [Imrashi](https://imrashi.imranisdev.top/brand).
 
 ### [AI skills and open source](https://www.imranisdev.top/#open-source)
 
